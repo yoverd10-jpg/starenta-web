@@ -22,7 +22,7 @@ def header(page):
 FOOTER = f'''<a class="wa" href="{WA}" rel="noopener" aria-label="Escribir a Starenta por WhatsApp">{ICON_WA}<span>WhatsApp</span></a>
 <footer class="pie"><div class="wrap">
   <div class="grid">
-    <div><span class="logo-pie"><img src="assets/img/logo-starenta-520.webp" width="150" height="81" alt="Starenta"></span>
+    <div><span class="logo-pie"><img src="assets/img/logo-starenta-520.webp" width="170" height="92" alt="Starenta"></span>
       <p style="margin-top:16px;max-width:30ch">Alquiler de andamios y equipos para construcción, desde Los Olivos para Lima Norte.</p></div>
     <div><h2 class="h-pie">Andamios</h2><ul><li><a href="andamios.html#sistemas">Sistemas</a></li><li><a href="andamios.html#piezas">Piezas del multidireccional</a></li><li><a href="index.html#config">Dibuja tu andamio</a></li></ul></div>
     <div><h2 class="h-pie">Equipos y servicios</h2><ul><li><a href="equipos.html">Catálogo de equipos</a></li><li><a href="index.html#proceso">Cómo trabajamos</a></li><li><a href="index.html#preguntas">Preguntas frecuentes</a></li><li><a href="index.html#documentos">Constancias</a></li></ul></div>
