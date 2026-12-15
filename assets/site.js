@@ -82,6 +82,8 @@
       store.set('st-config', { tipo, alto: H, largo: tipo === 'torre' ? null : +largo.value });
     }
     [alto, largo, ...tipoInputs].forEach(i => i.addEventListener('input', draw));
+    const rest = $('#restablecer', cfg);
+    if (rest) rest.addEventListener('click', () => { alto.value = 12; largo.value = 20; tipoInputs.forEach(i => i.checked = i.value === 'fachada'); draw(); alto.focus(); });
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
     const prev = store.get('st-config');
     if (prev) { alto.value = prev.alto; if (prev.largo) largo.value = prev.largo; tipoInputs.forEach(i => i.checked = i.value === prev.tipo); }

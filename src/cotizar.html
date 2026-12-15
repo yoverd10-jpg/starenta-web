@@ -6,7 +6,7 @@
 <title>Pedir cotización | Starenta</title>
 <meta name="claude:search" content="Formulario de cotización en tres pasos de Starenta para alquiler de andamios y equipos de construcción en Lima Norte; arma un resumen y lo envía por WhatsApp. Estilo técnico en azul y guinda.">
 <meta name="description" content="Cotiza el alquiler de andamios y equipos para tu obra en Lima Norte. Tres pasos y lo envías por WhatsApp.">
-<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <style>
 .coti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(32px,5vw,72px);padding-block:clamp(40px,6vw,72px) 96px;align-items:start}
@@ -14,16 +14,16 @@
 .portada>img{object-position:50% 60%}
 .coti h2.paso-tit{color:var(--azul);font-size:clamp(30px,3.6vw,44px)}
 .pasos{list-style:none;padding:0;margin:0 0 36px;display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--linea);counter-reset:p}
-.pasos li{padding-top:10px;font-weight:600;font-stretch:87%;color:var(--gris);font-size:15px;position:relative}
+.pasos li{padding-top:10px;font-weight:600;font-stretch:100%;color:var(--gris);font-size:15px;position:relative}
 .pasos li::before{content:"";position:absolute;top:-3px;left:0;right:0;height:3px}
 .pasos li.hecho::before,.pasos li.actual::before{background:var(--guinda)}
 .pasos li.actual{color:var(--azul)}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:22px}
-legend{font-weight:800;font-stretch:var(--cond);font-size:clamp(26px,2.6vw,32px);color:var(--azul);margin-bottom:18px;padding:0}
+legend{font-weight:700;font-stretch:var(--cond);letter-spacing:-.025em;font-size:clamp(24px,2.2vw,30px);color:var(--azul);margin-bottom:18px;padding:0}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opciones label{display:grid;grid-template-columns:24px 1fr;gap:4px 12px;align-items:start;padding:16px;border:1px solid #AEB8C4;border-radius:2px;cursor:pointer;background:#fff;font-weight:400;color:var(--tinta)}
-.opciones label b{font-weight:800;font-stretch:var(--cond);font-size:22px;color:var(--azul);line-height:1.1}
+.opciones label b{font-weight:650;font-size:20px;letter-spacing:-.01em;color:var(--azul);line-height:1.1}
 .opciones label span{grid-column:2;color:var(--gris);font-size:15px}
 .opciones input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:var(--guinda)}
 .opciones label:has(input:checked){border-color:var(--guinda);box-shadow:inset 0 0 0 1px var(--guinda);background:#FBF6F7}
@@ -33,9 +33,9 @@ legend{font-weight:800;font-stretch:var(--cond);font-size:clamp(26px,2.6vw,32px)
 .nav-pasos{display:flex;gap:12px;justify-content:space-between;margin-top:32px;flex-wrap:wrap}
 .desde{font-size:14px;color:var(--guinda);font-weight:600}
 aside{position:sticky;top:100px;background:#fff;border:1px solid var(--linea);padding:28px;display:grid;gap:16px}
-aside h2{font-size:28px;color:var(--azul)}
+aside h2{font-size:24px;color:var(--azul)}
 aside ul{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--gris)}
-.resumen{white-space:pre-wrap;background:#fff;border:1px solid var(--linea);padding:20px;font:400 15px/1.55 "Archivo";margin:0}
+.resumen{white-space:pre-wrap;background:#fff;border:1px solid var(--linea);padding:20px;font:400 15px/1.55 "Mona Sans";margin:0}
 #aviso{min-height:24px}
 @media (max-width:900px){.coti{grid-template-columns:1fr}aside{position:static}}
 @media (max-width:560px){.dos,.opciones{grid-template-columns:1fr}}
@@ -102,11 +102,11 @@ aside ul{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--gris)}
         </div>
         <div class="dos">
           <div class="campo"><label for="nombre">Nombre *</label><input id="nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre"><span class="error" id="e-nombre" hidden>Escribe tu nombre.</span></div>
-          <div class="campo"><label for="cel">Celular *</label><input id="cel" name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="9 dígitos" required aria-describedby="e-cel"><span class="error" id="e-cel" hidden>Escribe un celular de 9 dígitos que empiece con 9.</span></div>
+          <div class="campo"><label for="cel">Celular *</label><input id="cel" name="cel" type="tel" inputmode="tel" maxlength="11" autocomplete="tel" placeholder="9 dígitos" required aria-describedby="e-cel"><span class="error" id="e-cel" hidden>Escribe un celular de 9 dígitos que empiece con 9.</span></div>
         </div>
         <div class="dos">
           <div class="campo"><label for="empresa">Empresa</label><input id="empresa" name="empresa" autocomplete="organization" placeholder="Opcional"></div>
-          <div class="campo"><label for="ruc">RUC</label><input id="ruc" name="ruc" inputmode="numeric" placeholder="Opcional, 11 dígitos" aria-describedby="e-ruc"><span class="error" id="e-ruc" hidden>El RUC tiene 11 dígitos.</span></div>
+          <div class="campo"><label for="ruc">RUC</label><input id="ruc" name="ruc" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="Opcional, 11 dígitos" aria-describedby="e-ruc"><span class="error" id="e-ruc" hidden>El RUC tiene 11 dígitos.</span></div>
         </div>
         <div class="campo"><label for="nota">Comentarios</label><textarea id="nota" name="nota" rows="3" placeholder="Por ejemplo: acceso a la obra, horario de entrega, si hay volados o techos"></textarea><span class="ayuda">¿Tienes plano o fotos? Los adjuntas en el chat de WhatsApp al terminar.</span></div>
       </fieldset>

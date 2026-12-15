@@ -190,7 +190,7 @@ function camara(p, t) {
   const a = -0.62 + p * 0.95 + raton.x * 0.08;
   const h = 3 + p * 11 + raton.y * -1.2;
   camera.position.set(Math.sin(a) * r + 2, h, Math.cos(a) * r + 2);
-  camera.lookAt(asp < 0.8 ? 0 : -6 + p * 4, 4 + p * 5.6, 0);
+  camera.lookAt(asp < 0.8 ? 0 : -6 + p * 4, asp < 0.8 ? 10.5 - p * 1.5 : 4 + p * 5.6, 0);
 }
 
 // Progreso por scroll

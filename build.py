@@ -8,14 +8,14 @@ ICON_WA = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path
 
 def header(page):
     links = [("andamios.html", "Andamios", "andamios"), ("equipos.html", "Equipos", "equipos"),
-             ("index.html#servicios", "Servicios", ""), ("index.html#empresa", "Empresa", ""), ("index.html#contacto", "Contacto", "")]
+             ("index.html#proceso", "Cómo trabajamos", ""), ("index.html#documentos", "Constancias", ""), ("index.html#contacto", "Contacto", "")]
     nav = "".join(f'<a href="{h}"{" aria-current=page" if k and k == page else ""}>{t}</a>' for h, t, k in links)
     return f'''<a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="top"><div class="wrap">
   <a class="marca" href="index.html" aria-label="Starenta, inicio"><img src="assets/img/logo-starenta-520.webp" width="132" height="71" alt="Starenta, tu aliado en construcción"></a>
   <nav class="nav" id="nav" aria-label="Principal">{nav}</nav>
   <a class="tel num" href="tel:+51991991047">991 991 047</a>
-  <a class="btn cta" href="cotizar.html">Pedir cotización</a>
+  <a class="btn cta" href="cotizar.html">Cotizar</a>
   <button class="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 </div></header>'''
 
@@ -25,7 +25,7 @@ FOOTER = f'''<a class="wa" href="{WA}" rel="noopener" aria-label="Escribir a Sta
     <div><span class="logo-pie"><img src="assets/img/logo-starenta-520.webp" width="150" height="81" alt="Starenta"></span>
       <p style="margin-top:16px;max-width:30ch">Alquiler de andamios y equipos para construcción, desde Los Olivos para Lima Norte.</p></div>
     <div><h2 class="h-pie">Andamios</h2><ul><li><a href="andamios.html#sistemas">Sistemas</a></li><li><a href="andamios.html#piezas">Piezas del multidireccional</a></li><li><a href="index.html#config">Dibuja tu andamio</a></li></ul></div>
-    <div><h2 class="h-pie">Equipos y servicios</h2><ul><li><a href="equipos.html">Catálogo de equipos</a></li><li><a href="index.html#servicios">Montaje e ingeniería</a></li><li><a href="index.html#documentos">Constancias</a></li></ul></div>
+    <div><h2 class="h-pie">Equipos y servicios</h2><ul><li><a href="equipos.html">Catálogo de equipos</a></li><li><a href="index.html#proceso">Cómo trabajamos</a></li><li><a href="index.html#preguntas">Preguntas frecuentes</a></li><li><a href="index.html#documentos">Constancias</a></li></ul></div>
     <div><h2 class="h-pie">Contacto</h2><ul class="num"><li><a href="tel:+51991991047">991 991 047</a></li><li><a href="tel:+51963982529">963 982 529</a></li><li><a href="mailto:lchumbiauca@starenta.pe">lchumbiauca@starenta.pe</a></li><li>Av. Río Marañón 738, Los Olivos</li><li>Lunes a sábado, 8:00 a 18:00</li></ul></div>
   </div>
   <div class="legal"><span>Starenta Servicios Generales E.I.R.L., RUC 20609332086</span><span>Prototipo de diseño. Fotografías referenciales de Unsplash: Anthony Gomez, Karen Barrett, Mathias Reding, Hafsa LR, Chandler Cruttenden, Collab Media, Fons Heijnsbroek, Nguyen Phan Nam Anh y Cool Photos. Andamio 3D modelado en código para este prototipo.</span></div>
@@ -34,7 +34,7 @@ FOOTER = f'''<a class="wa" href="{WA}" rel="noopener" aria-label="Escribir a Sta
 
 if DIST.exists(): shutil.rmtree(DIST)
 DIST.mkdir()
-shutil.copytree(ROOT / "assets", DIST / "assets", ignore=shutil.ignore_patterns("logo-starenta.png"))
+shutil.copytree(ROOT / "assets", DIST / "assets", ignore=shutil.ignore_patterns("logo-starenta.png", "archivo-*"))
 for f in SRC.glob("*.html"):
     html = f.read_text(encoding="utf-8")
     html = re.sub(r"\{\{HEADER:(\w*)\}\}", lambda m: header(m.group(1)), html)

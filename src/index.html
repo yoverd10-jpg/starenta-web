@@ -9,18 +9,18 @@
 <meta property="og:description" content="Alquiler de andamios y equipos para construcción desde Los Olivos, para Lima Norte.">
 <meta property="og:image" content="assets/img/v2/fachada-1000.webp">
 <meta name="theme-color" content="#0A1424">
-<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <style>
 /* ---------- Portada: la obra en 3D ---------- */
-.obra{position:relative;height:420svh}
+.obra{position:relative;height:250svh}
 .escena{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 70% 30%,#16294A 0%,var(--noche) 60%)}
 #lienzo3d{position:absolute;inset:0;width:100%;height:100%;display:block}
 .escena .respaldo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
-.obra.sin-3d{height:100svh}.obra.sin-3d .respaldo{opacity:.85}.obra.sin-3d .regla,.obra.sin-3d .pasos3d,.obra.sin-3d .bajar,.obra.sin-3d .solo-3d{display:none}
+.obra.sin-3d{height:100svh}.obra.sin-3d .respaldo{opacity:.85}.obra.sin-3d .regla,.obra.sin-3d .pasos3d,.obra.sin-3d .saltar-obra,.obra.sin-3d .solo-3d{display:none}
 .escena::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,20,36,.88) 0%,rgba(10,20,36,.55) 34%,rgba(10,20,36,0) 62%),linear-gradient(0deg,rgba(10,20,36,.85) 0%,rgba(10,20,36,0) 30%)}
 .capa-txt{position:absolute;z-index:2;left:0;right:0;top:clamp(118px,17svh,190px);display:grid;gap:26px;justify-items:start;opacity:calc(1 - var(--p,0) * 5.5);transform:translateY(calc(var(--p,0) * -160px));max-width:var(--wrap);margin-inline:auto}
-.capa-txt h1{max-width:8.4ch}
+.capa-txt h1{max-width:11ch}
 .capa-txt .lead{max-width:44ch;color:#D4DCE5}
 .acciones{display:flex;flex-wrap:wrap;gap:12px}
 .regla{position:absolute;z-index:2;right:clamp(18px,3.2vw,48px);top:22svh;bottom:15svh;width:150px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:end;pointer-events:none}
@@ -28,31 +28,32 @@
 .regla .tubo::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 calc(12.5% - 1px),rgba(255,255,255,.55) calc(12.5% - 1px) 12.5%);width:12px;left:-4px}
 #h-barra{position:absolute;inset:0;background:#fff;transform-origin:bottom;transform:scaleY(0)}
 .regla .lect{display:grid;gap:2px}
-#h-actual{font-weight:800;font-stretch:var(--cond);font-size:clamp(30px,3.4vw,46px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.regla small{color:var(--acero);font-size:13px;font-stretch:87%}
+#h-actual{font-weight:700;font-stretch:110%;letter-spacing:-.03em;font-size:clamp(28px,3vw,42px);line-height:1;white-space:nowrap;min-width:5.2em}
+.regla small{color:var(--acero);font-size:14px;font-stretch:100%}
 .pasos3d{position:absolute;z-index:2;left:0;right:0;bottom:clamp(28px,7svh,72px);margin:0 auto;list-style:none;max-width:var(--wrap);padding-inline:var(--gut);height:130px;pointer-events:none}
 .pasos3d li{position:absolute;left:var(--gut);bottom:0;max-width:440px;display:grid;gap:8px;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
 .pasos3d li.on{opacity:1;transform:none}
-.pasos3d .cota{color:#fff;font-weight:700;font-size:16px}
+.pasos3d .cota{color:#fff;font-weight:650;font-size:16px}
 .pasos3d p{color:#D4DCE5;font-size:clamp(17px,1.4vw,20px);line-height:1.4}
-.bajar{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:var(--acero);font-stretch:87%;display:grid;justify-items:center;gap:8px;opacity:calc(1 - var(--p,0) * 12)}
-.bajar::after{content:"";width:1px;height:36px;background:linear-gradient(#fff,transparent);animation:baja 1.8s ease-in-out infinite}
-@keyframes baja{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.saltar-obra{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:clamp(24px,5svh,48px)}
 @media (max-width:860px){
-  .obra{height:360svh}
+  .obra{height:170svh}
   .escena::after{background:linear-gradient(180deg,rgba(10,20,36,.92) 0%,rgba(10,20,36,.6) 38%,rgba(10,20,36,0) 60%),linear-gradient(0deg,rgba(10,20,36,.9) 0%,rgba(10,20,36,0) 32%)}
   .capa-txt{top:104px;gap:18px}
   .capa-txt .lead{font-size:17px}
   .regla{top:auto;bottom:auto;top:52svh;height:26svh;width:120px;right:12px}
-  .pasos3d{height:150px}
+  .pasos3d{height:140px}
   .pasos3d li{right:var(--gut);max-width:none}
-  .bajar{display:none}
+  .saltar-obra{transform:none;left:var(--gut);bottom:22px;min-height:44px;padding:8px 14px;font-size:15px}
+  .pasos3d{bottom:86px}
+  #h-actual{font-size:24px;min-width:0}
+  .regla{width:auto;right:16px}
 }
-@media (prefers-reduced-motion:reduce){.obra{height:100svh}.pasos3d,.bajar{display:none}}
+@media (prefers-reduced-motion:reduce){.obra{height:100svh}.pasos3d,.saltar-obra{display:none}}
 
 /* ---------- Manifiesto ---------- */
 .manifiesto{padding-block:clamp(96px,14vw,200px) clamp(72px,9vw,120px);background:var(--noche)}
-.manifiesto h2{font-size:clamp(40px,7.2vw,112px);font-stretch:var(--ultra);line-height:.92;max-width:15ch}
+.manifiesto h2{font-size:clamp(34px,5.2vw,76px);font-stretch:var(--ultra);line-height:1;letter-spacing:-.035em;max-width:18ch}
 .manifiesto .lead{margin-top:clamp(28px,3vw,40px);max-width:60ch}
 .hechos{list-style:none;padding:0;margin:clamp(56px,7vw,96px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--linea-n)}
 .hechos li{padding:24px 28px 0 0;display:grid;gap:10px;align-content:start}
@@ -73,15 +74,15 @@
 .seg input:focus-visible+label{outline:3px solid #fff;outline-offset:-5px;box-shadow:inset 0 0 0 5px var(--azul-900)}
 .rango{display:grid;gap:4px}
 .rango .fila{display:flex;justify-content:space-between;align-items:baseline}
-.rango output{font-weight:800;font-stretch:var(--cond);font-size:30px;color:#fff}
+.rango output{font-weight:700;font-stretch:110%;letter-spacing:-.02em;font-size:28px;color:#fff}
 .plano input[type=range]{accent-color:#fff}
 .res{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #fff;margin:0}
 .res div{padding:12px 0;border-bottom:1px solid var(--linea-n)}
-.res dt{font-size:14px;color:var(--acero);font-stretch:87%}
-.res dd{margin:0;font-weight:800;font-stretch:var(--cond);font-size:32px;line-height:1.1}
+.res dt{font-size:15px;color:var(--acero);font-stretch:100%}
+.res dd{margin:0;font-weight:700;font-stretch:110%;letter-spacing:-.02em;font-size:28px;line-height:1.15}
 .plano .ayuda{color:var(--acero)}
 .lienzo{position:relative;border:1px solid rgba(255,255,255,.22);background:rgba(10,20,36,.45)}
-.lienzo .rot{position:absolute;left:16px;top:12px;font-size:13px;color:var(--acero);font-stretch:87%}
+.lienzo .rot{position:absolute;left:16px;top:12px;font-size:13px;color:var(--acero);font-stretch:100%}
 #elev{width:100%;height:auto;display:block}
 #elev .vert{stroke:#fff;stroke-width:2.6}
 #elev .hor{stroke:var(--acero);stroke-width:1.2}
@@ -92,7 +93,7 @@
 #elev .suelo{stroke:#fff;stroke-width:2}
 #elev .pers{stroke:var(--acero);stroke-width:2;fill:none}
 #elev .cota-svg line{stroke:var(--acero);stroke-width:1.2}
-#elev .cota-svg text{fill:#fff;font-family:"Archivo";font-weight:700;font-stretch:87%}
+#elev .cota-svg text{fill:#fff;font-family:"Mona Sans";font-weight:700;font-stretch:100%}
 #elev.anim line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:trazo 1.6s ease-out forwards}
 #elev.anim .plat{animation-delay:.6s}
 #elev.anim .diag{animation-delay:.9s}
@@ -106,18 +107,18 @@
 .sistemas figcaption{margin-top:12px;font-size:14px;color:var(--acero);max-width:46ch}
 .lista-sis{list-style:none;margin:0;padding:0;border-top:1px solid var(--linea-n)}
 .lista-sis li{padding:32px 0 34px;border-bottom:1px solid var(--linea-n);display:grid;gap:14px}
-.lista-sis h3{font-size:clamp(34px,4.2vw,60px);font-stretch:var(--ultra)}
+.lista-sis h3{font-size:clamp(28px,3vw,44px);font-stretch:var(--ultra);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.lista-sis .etq{font-size:14px;font-weight:600;color:var(--acero)}
 .lista-sis .uso{color:#D4DCE5;max-width:52ch}
-.lista-sis .hace{color:var(--acero);font-size:15px;font-stretch:87%}
-.lista-sis li:first-child h3::after{content:"Línea principal";display:inline-block;vertical-align:middle;margin-left:14px;font:700 13px/1 "Archivo";font-stretch:87%;padding:7px 10px;border:1px solid rgba(255,255,255,.5);border-radius:2px;letter-spacing:0;transform:translateY(-6px)}
+.lista-sis .hace{color:var(--acero);font-size:15px;font-stretch:100%}
 @media (max-width:900px){.sistemas{grid-template-columns:1fr}.sistemas figure{position:static}.sistemas figure img{aspect-ratio:16/10}}
 
 /* ---------- Nivel por nivel ---------- */
 .niveles{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;border-left:2px solid rgba(255,255,255,.3)}
 .niveles li{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.3fr);gap:8px 40px;padding:26px 0 26px 28px;border-top:1px solid var(--linea-n);position:relative}
 .niveles li::before{content:"";position:absolute;left:-8px;top:32px;width:14px;height:14px;border-radius:50%;background:var(--noche-2);border:2px solid #fff}
-.niveles .cota-n{font-stretch:87%;color:var(--acero);font-variant-numeric:tabular-nums;font-size:15px;padding-top:6px}
-.niveles h3{font-size:clamp(24px,2.4vw,32px)}
+.niveles .cota-n{font-stretch:100%;color:var(--acero);font-size:15px;padding-top:6px}
+.niveles h3{font-size:clamp(21px,1.9vw,26px)}
 .niveles p{color:#C9D2DE}
 @media (max-width:760px){.niveles li{grid-template-columns:1fr}.niveles .cota-n{padding:0}}
 
@@ -128,15 +129,15 @@
 .tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,20,36,.92) 0%,rgba(10,20,36,.15) 55%,rgba(10,20,36,0) 100%)}
 .tile:hover img{transform:scale(1.04)}
 .tile .t{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,2.4vw,32px);display:grid;gap:6px}
-.tile h3{font-size:clamp(26px,2.6vw,38px)}
+.tile h3{font-size:clamp(22px,2vw,28px)}
 .tile p{color:#D4DCE5;font-size:16px;max-width:40ch}
 .tile.grande{grid-column:1/-1;min-height:min(86svh,780px)}
 .tile.grande::after{background:linear-gradient(90deg,rgba(10,20,36,.9) 0%,rgba(10,20,36,.5) 40%,rgba(10,20,36,0) 70%),linear-gradient(0deg,rgba(10,20,36,.6),rgba(10,20,36,0) 40%)}
 .tile.grande img{object-position:60% 50%}
 .tile.grande .t{top:0;bottom:auto;height:100%;align-content:center;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut);gap:22px;justify-items:start}
-.tile.grande h2{max-width:11ch}
+.tile.grande h2{max-width:16ch;font-size:clamp(30px,3.8vw,54px);font-stretch:var(--ultra);letter-spacing:-.035em}
 .tile.grande p{font-size:clamp(18px,1.5vw,21px);max-width:46ch}
-.tile .ir{font-weight:700;font-stretch:87%;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.tile .ir{font-weight:700;font-stretch:100%;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:860px){.banda-eq{grid-template-columns:1fr}.tile{min-height:300px}.tile.grande{min-height:620px}.tile.grande::after{background:linear-gradient(0deg,rgba(10,20,36,.95) 0%,rgba(10,20,36,.55) 55%,rgba(10,20,36,.1) 100%)}.tile.grande .t{align-content:end;padding-bottom:36px}}
 
 /* ---------- Constancias ---------- */
@@ -153,16 +154,16 @@
 .base{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center}
 .datos{display:grid;margin:32px 0 0;border-top:1px solid #fff}
 .datos div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--linea-n)}
-.datos dt{color:var(--acero);font-stretch:87%}
+.datos dt{color:var(--acero);font-stretch:100%}
 .datos dd{margin:0;font-weight:600}
 #mapa{width:100%;height:auto;overflow:visible}
 #mapa .ruta{stroke:rgba(184,195,207,.45);stroke-width:1.5;stroke-dasharray:5 7}
 #mapa .d circle{fill:var(--noche);stroke:#fff;stroke-width:2.5}
-#mapa .d text{font:700 19px "Archivo";font-stretch:87%;fill:#fff}
+#mapa .d text{font:600 18px "Mona Sans";fill:#fff}
 #mapa .base-st circle{fill:var(--guinda);stroke:#fff;stroke-width:2.5}
 #mapa .base-st .onda{fill:none;stroke:#E0697C;stroke-width:2;transform-origin:center;transform-box:fill-box;animation:onda 2.8s ease-out infinite}
-#mapa .base-st text{font:800 26px "Archivo";font-stretch:72%;fill:#fff}
-#mapa .nota{font:500 15px "Archivo";fill:var(--acero)}
+#mapa .base-st text{font:700 24px "Mona Sans";font-stretch:110%;fill:#fff}
+#mapa .nota{font:500 15px "Mona Sans";fill:var(--acero)}
 @keyframes onda{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
 @media (max-width:860px){.base{grid-template-columns:1fr}}
 
@@ -171,10 +172,10 @@
 .cierre>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
 .cierre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,20,36,.96) 0%,rgba(10,20,36,.55) 50%,rgba(10,20,36,.25) 100%)}
 .cierre .wrap{width:100%;padding-block:72px clamp(56px,8vw,112px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end}
-.cierre h2{font-size:clamp(44px,7vw,108px);font-stretch:var(--ultra);line-height:.92;max-width:12ch}
+.cierre h2{font-size:clamp(38px,5.6vw,84px);font-stretch:var(--ultra);line-height:1;letter-spacing:-.035em;max-width:14ch}
 .cierre .lead{margin-top:22px;color:#D4DCE5}
 .cierre .acciones{margin-top:30px}
-.tels{display:grid;gap:2px;font-weight:800;font-stretch:var(--cond);font-size:clamp(36px,4.4vw,60px);line-height:1.05}
+.tels{display:grid;gap:4px;font-weight:700;font-stretch:110%;letter-spacing:-.03em;font-size:clamp(32px,3.6vw,50px);line-height:1.1}
 .tels a{text-decoration:none}
 .tels a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 @media (max-width:860px){.cierre .wrap{grid-template-columns:1fr}}
@@ -196,7 +197,7 @@
     </div>
     <div class="regla" aria-hidden="true">
       <div class="tubo"><div id="h-barra"></div></div>
-      <div class="lect"><span id="h-actual">+0,00 m</span><small>Altura de plataforma</small></div>
+      <div class="lect"><span id="h-actual">+0,00 m</span><small>Nivel de plataforma</small></div>
     </div>
     <ol class="pasos3d" aria-label="Cómo se arma el andamio">
       <li data-desde="0" data-hasta="1"><span class="cota">Nivel ±0,00</span><p>Macizos de madera, placa base y husillo regulable. El andamio arranca nivelado.</p></li>
@@ -205,19 +206,14 @@
       <li data-desde="8" data-hasta="13"><span class="cota">Nivel +10,00</span><p>Diagonales en la cara exterior: el andamio trabaja como una sola estructura.</p></li>
       <li data-desde="13" data-hasta="99"><span class="cota">Nivel +16,00</span><p>Barandas intermedia y superior en el último nivel. Así lo montamos en tu obra.</p></li>
     </ol>
-    <p class="bajar" aria-hidden="true">Baja para armarlo</p>
+    <a class="saltar saltar-obra" href="#siguiente">Saltar el armado</a>
   </div>
 </section>
 
-<section class="manifiesto" aria-labelledby="t-man">
+<section class="manifiesto" id="siguiente" aria-labelledby="t-man" tabindex="-1">
   <div class="wrap">
     <h2 id="t-man">Tu andamio existe en plano antes de salir del almacén.</h2>
     <p class="lead">Con tus medidas o tu plano, nuestro equipo técnico modula el andamio en CAD, prepara el despiece y revisa el pedido pieza por pieza antes del despacho. Llega a obra lo que tu obra necesita.</p>
-    <ul class="hechos">
-      <li><b>Modulación y despiece en plano</b><span>La cotización sale de esa modulación, no de un estimado al ojo.</span></li>
-      <li><b>Revisión antes de despachar</b><span>El pedido se prepara en almacén y se contrasta con el despiece.</span></li>
-      <li><b>Montaje, desmontaje y constancias</b><span>Si lo necesitas, montamos y dejamos constancia verificable por QR.</span></li>
-    </ul>
   </div>
 </section>
 
@@ -250,7 +246,7 @@
           <div><dt>Largo modulado</dt><dd id="r-lmod">20,56 m</dd></div>
           <div><dt id="r-area-l">Superficie de fachada</dt><dd id="r-area">240 m²</dd></div>
         </dl>
-        <a class="btn" href="cotizar.html" id="cotizar-config">Cotizar este andamio</a>
+        <div class="acciones"><a class="btn" href="cotizar.html" id="cotizar-config">Cotizar este andamio</a><button class="btn sec" type="button" id="restablecer">Restablecer medidas</button></div>
         <p class="ayuda">Esquema referencial. El despiece no se publica: lo prepara nuestro equipo con tu plano o tus medidas.</p>
       </form>
       <div class="lienzo">
@@ -271,7 +267,7 @@
       <h2 id="t-sis" style="margin-bottom:22px">Un sistema para cada obra</h2>
       <p class="lead" style="margin-bottom:40px">El multidireccional es nuestra línea principal. Si tu obra pide otra solución, te lo decimos al revisar tus medidas.</p>
       <ul class="lista-sis">
-        <li><h3>Multidireccional</h3><p class="uso">Fachadas, estructuras, geometrías irregulares, accesos con escalera y torres.</p><p class="hace">Modulación en plano, despiece, montaje y desmontaje.</p></li>
+        <li><p class="etq">Nuestra línea principal</p><h3>Multidireccional</h3><p class="uso">Fachadas, estructuras, geometrías irregulares, accesos con escalera y torres.</p><p class="hace">Modulación en plano, despiece, montaje y desmontaje.</p></li>
         <li><h3>Acrow</h3><p class="uso">Trabajos generales, mantenimiento y fachadas sencillas.</p><p class="hace">Alquiler, montaje y desmontaje.</p></li>
         <li><h3>Torre móvil</h3><p class="uso">Interiores, techos y mantenimiento donde la torre se desplaza, con husillo móvil normado.</p><p class="hace">Alquiler y armado según la altura de trabajo.</p></li>
         <li><h3>Colgante</h3><p class="uso">Trabajos en fachadas altas desde la azotea.</p><p class="hace">Capacitación de operadores con constancia.</p></li>
@@ -281,7 +277,7 @@
   </div>
 </section>
 
-<section class="campo-azul sec-pad" aria-labelledby="t-proc">
+<section class="campo-azul sec-pad" id="proceso" aria-labelledby="t-proc">
   <div class="wrap">
     <div class="cab">
       <h2 id="t-proc">Cómo trabajamos una obra, nivel por nivel</h2>
@@ -354,6 +350,23 @@
   </div>
 </section>
 
+<section class="claro sec-pad" id="preguntas" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-faq">Preguntas frecuentes</h2>
+      <p class="lead">Lo que más nos preguntan antes de cotizar. Si tu duda no está aquí, escríbenos por WhatsApp.</p>
+    </div>
+    <div class="faq">
+      <details><summary>¿Qué datos necesito para pedir una cotización?</summary><p>La altura de trabajo, el largo de la fachada o del área, el tipo de trabajo y el distrito de la obra. Si tienes plano o fotos, envíalos: con eso modulamos el andamio en plano y la cotización sale de esa modulación.</p></details>
+      <details><summary>¿Ustedes montan y desmontan el andamio?</summary><p>Sí. Nuestro equipo puede montar y desmontar según la modulación aprobada. También puedes alquilar solo el material.</p></details>
+      <details><summary>¿Entregan algún documento para el supervisor de seguridad?</summary><p>Emitimos constancias de operatividad del andamio y del equipo, y constancias de capacitación de operadores. Tienen número, vigencia y un código QR para verificarlas. Son constancias de Starenta, no certificaciones de terceros.</p></details>
+      <details><summary>¿Qué zonas atienden?</summary><p>Atendemos las obras de Lima Norte desde nuestra oficina en Los Olivos. Si tu obra está en otra zona, consúltanos.</p></details>
+      <details><summary>¿Dónde veo la ficha técnica de un equipo?</summary><p>En el catálogo mostramos solo los datos que tenemos confirmados. La ficha técnica completa de cada equipo te la enviamos al cotizar.</p></details>
+      <details><summary>¿En qué horario atienden?</summary><p>De lunes a sábado, de 8:00 a 18:00. Por WhatsApp puedes dejarnos tu pedido a cualquier hora.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="cierre" id="contacto" aria-labelledby="t-cont">
   <img src="assets/img/v2/ocaso-1000.webp" srcset="assets/img/v2/ocaso-1000.webp 1000w, assets/img/v2/ocaso-2000.webp 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" alt="">
   <div class="wrap">
@@ -381,6 +394,12 @@ addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => 
   const top = document.querySelector('.top');
   const f = () => top.classList.toggle('solido', scrollY > 40);
   addEventListener('scroll', f, { passive: true }); f();
+  // Menú: marca la sección en pantalla
+  const enlaces = [...document.querySelectorAll('.nav a[href^="index.html#"]')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    enlaces.forEach(a => { if (a.hash === '#' + e.target.id) a.classList.toggle('activo', e.isIntersecting); });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  enlaces.forEach(a => { const t = document.querySelector(a.hash); t && io.observe(t); });
   // Sin WebGL: foto de respaldo
   try { const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) document.getElementById('obra').classList.add('sin-3d'); }
   catch (e) { document.getElementById('obra').classList.add('sin-3d'); }
