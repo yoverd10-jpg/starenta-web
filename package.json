@@ -1,0 +1,23 @@
+{
+  "name": "repo-web",
+  "version": "1.0.0",
+  "description": "Sitio estático (HTML, CSS y JavaScript, sin dependencias en el navegador).",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yoverd10-jpg/starenta-web.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/yoverd10-jpg/starenta-web/issues"
+  },
+  "homepage": "https://github.com/yoverd10-jpg/starenta-web#readme",
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}

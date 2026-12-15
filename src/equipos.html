@@ -3,33 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Equipos para construcción en alquiler · Starenta</title>
+<title>Equipos para construcción en alquiler | Starenta</title>
 <meta name="claude:search" content="Catálogo de equipos de Starenta para construcción en Lima Norte: plataformas elevadoras, minicargador, compactación, corte, escaleras y energía, con filtro por categoría y botón para cotizar cada equipo.">
 <meta name="description" content="Alquiler de plataformas elevadoras, minicargador Bobcat, equipos de compactación, cortadora, escaleras de fibra y torres de iluminación en Lima Norte.">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.intro{padding-block:clamp(40px,6vw,80px) 24px;border-bottom:1px solid var(--linea)}
-.intro h1{color:var(--azul);max-width:16ch;margin-top:14px}
-.intro .lead{margin-top:18px}
-.miga{font-size:14px;color:var(--gris)}
-.barra{position:sticky;top:77px;z-index:5;background:#fff;border-bottom:1px solid var(--linea)}
+.portada{min-height:min(70svh,640px)}
+.portada>img{object-position:62% 50%}
+.portada h1{max-width:14ch}
+.barra{position:sticky;top:76px;z-index:5;background:rgba(10,20,36,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-block:1px solid var(--linea-n)}
 .barra .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-block:12px}
 #filtros{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
-#filtros button{flex:none;min-height:44px;padding:8px 16px;border:1px solid #AEB8C4;background:#fff;color:var(--azul);font:600 15px "Archivo";font-stretch:87%;border-radius:2px;cursor:pointer}
-#filtros button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
-#conteo{flex:none;color:var(--gris);font-size:14px}
-#equipos-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:48px 32px;padding-block:40px 96px}
-#equipos-lista article{display:grid;grid-template-rows:auto auto auto 1fr auto auto;gap:8px;scroll-margin-top:150px}
-#equipos-lista .ph{overflow:hidden;background:var(--cemento);margin-bottom:8px}
-#equipos-lista img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.sin-foto-eq{aspect-ratio:4/3;display:grid;place-items:center;color:var(--gris);font-stretch:87%;border:1px dashed #AEB8C4;background:repeating-linear-gradient(90deg,transparent 0 47px,rgba(36,60,90,.06) 47px 48px),repeating-linear-gradient(0deg,transparent 0 47px,rgba(36,60,90,.06) 47px 48px)}
-.cat{font-size:14px;color:var(--guinda);font-weight:700;font-stretch:87%}
-#equipos-lista h3{color:var(--azul)}
-.desc{color:var(--gris)}
-#equipos-lista dl{margin:8px 0 12px;border-top:2px solid var(--azul)}
-#equipos-lista dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--linea);font-size:15px}
-#equipos-lista dt{color:var(--gris)}
+#filtros button{flex:none;min-height:44px;padding:8px 16px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:600 15px "Archivo";font-stretch:87%;border-radius:2px;cursor:pointer}
+#filtros button:hover{border-color:#fff}
+#filtros button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--noche)}
+#conteo{flex:none;color:var(--acero);font-size:14px}
+#equipos-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:56px 32px;padding-block:48px 120px}
+#equipos-lista article{display:grid;grid-template-rows:auto auto auto 1fr auto auto;gap:8px;scroll-margin-top:160px}
+#equipos-lista .ph{overflow:hidden;margin-bottom:10px}
+#equipos-lista img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+#equipos-lista article:hover img{transform:scale(1.03)}
+.sin-foto-eq{aspect-ratio:4/3;display:grid;align-content:space-between;padding:18px 20px;color:var(--acero);background-color:var(--azul-900);background-image:linear-gradient(rgba(184,195,207,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(184,195,207,.07) 1px,transparent 1px);background-size:32px 32px;border:1px solid var(--linea-n)}
+.sin-foto-eq b{font-size:clamp(30px,3vw,42px);font-stretch:var(--ultra);font-weight:800;line-height:.95;color:#fff;max-width:10ch}
+.sin-foto-eq span{font-size:13px;font-stretch:87%}
+.cat{font-size:14px;color:var(--acero);font-weight:600;font-stretch:87%}
+#equipos-lista h3{font-size:clamp(26px,2.4vw,32px)}
+.desc{color:#D4DCE5}
+#equipos-lista dl{margin:8px 0 14px;border-top:1px solid #fff}
+#equipos-lista dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--linea-n);font-size:15px}
+#equipos-lista dt{color:var(--acero)}
 #equipos-lista dd{margin:0;font-weight:700;text-align:right}
 #equipos-lista .btn{justify-self:start}
 </style>
@@ -37,7 +40,9 @@
 <body>
 {{HEADER:equipos}}
 <main id="contenido">
-<section class="intro"><div class="wrap">
+<section class="portada">
+  <img src="assets/img/v2/articulada-1000.webp" srcset="assets/img/v2/articulada-1000.webp 1000w, assets/img/v2/articulada-2000.webp 2000w" sizes="100vw" width="2000" height="1013" alt="Plataforma elevadora articulada eléctrica junto a una fachada metálica, foto referencial" fetchpriority="high">
+  <div class="wrap">
   <p class="miga"><a href="index.html">Inicio</a> / Equipos</p>
   <h1>Equipos para la obra, junto con tu andamio</h1>
   <p class="lead">Mostramos solo los datos técnicos que tenemos confirmados. Para el resto de equipos te enviamos la ficha técnica al cotizar.</p>
@@ -46,7 +51,7 @@
   <div id="filtros" role="group" aria-label="Filtrar por categoría">{{FILTROS}}</div>
   <span id="conteo" aria-live="polite">{{N}} equipos</span>
 </div></div>
-<div class="wrap"><div id="equipos-lista">{{EQUIPOS}}</div></div>
+<div class="wrap"><h2 class="sr">Catálogo de equipos</h2><div id="equipos-lista">{{EQUIPOS}}</div></div>
 </main>
 {{FOOTER}}
 </body>

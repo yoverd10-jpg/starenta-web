@@ -28,7 +28,7 @@ FOOTER = f'''<a class="wa" href="{WA}" rel="noopener" aria-label="Escribir a Sta
     <div><h2 class="h-pie">Equipos y servicios</h2><ul><li><a href="equipos.html">Catálogo de equipos</a></li><li><a href="index.html#servicios">Montaje e ingeniería</a></li><li><a href="index.html#documentos">Constancias</a></li></ul></div>
     <div><h2 class="h-pie">Contacto</h2><ul class="num"><li><a href="tel:+51991991047">991 991 047</a></li><li><a href="tel:+51963982529">963 982 529</a></li><li><a href="mailto:lchumbiauca@starenta.pe">lchumbiauca@starenta.pe</a></li><li>Av. Río Marañón 738, Los Olivos</li><li>Lunes a sábado, 8:00 a 18:00</li></ul></div>
   </div>
-  <div class="legal"><span>Starenta Servicios Generales E.I.R.L. · RUC 20609332086</span><span>Prototipo de diseño. Fotografías referenciales de Unsplash: Anthony Gomez, Karen Barrett, Mathias Reding, Hafsa LR, Chandler Cruttenden, Collab Media y Fons Heijnsbroek.</span></div>
+  <div class="legal"><span>Starenta Servicios Generales E.I.R.L., RUC 20609332086</span><span>Prototipo de diseño. Fotografías referenciales de Unsplash: Anthony Gomez, Karen Barrett, Mathias Reding, Hafsa LR, Chandler Cruttenden, Collab Media, Fons Heijnsbroek, Nguyen Phan Nam Anh y Cool Photos. Andamio 3D modelado en código para este prototipo.</span></div>
 </div></footer>
 <script src="assets/site.js" defer></script>'''
 
@@ -45,13 +45,13 @@ for f in SRC.glob("*.html"):
 
 # ---- Catálogo de equipos (solo datos publicados por Starenta; sin inventar especificaciones) ----
 EQ = [
-  ("plataformas", "Plataformas y elevación", "Genie Z-34/22N", "Plataforma articulada eléctrica para trabajos en altura.", [("Altura de trabajo", "12,52 m"), ("Capacidad de plataforma", "227 kg"), ("Energía", "Eléctrica")], "articulada.webp", "genie-z-34-22n"),
+  ("plataformas", "Plataformas y elevación", "Genie Z-34/22N", "Plataforma articulada eléctrica para trabajos en altura.", [("Altura de trabajo", "12,52 m"), ("Capacidad de plataforma", "227 kg"), ("Energía", "Eléctrica")], "articulada", "genie-z-34-22n"),
   ("plataformas", "Plataformas y elevación", "Plataforma articulada JLG", "Plataforma elevadora de brazo articulado.", [], None, "jlg-articulada"),
   ("plataformas", "Plataformas y elevación", "Plataforma de tijera", "Elevación vertical para trabajos en altura.", [], None, "tijera"),
-  ("minicargador", "Minicargador", "Bobcat S530", "Minicargador compacto para carga y movimiento de material en espacios reducidos.", [("Implementos", "Cuchara, horquillas, martillo y otros"), ("Uso", "Construcción y mantenimiento")], "minicargador.webp", "bobcat-s530"),
+  ("minicargador", "Minicargador", "Bobcat S530", "Minicargador compacto para carga y movimiento de material en espacios reducidos.", [("Implementos", "Cuchara, horquillas, martillo y otros"), ("Uso", "Construcción y mantenimiento")], "minicargador", "bobcat-s530"),
   ("compactacion", "Compactación", "Weber HPR 65", "Equipo de compactación con motor diésel.", [("Motor", "Diésel"), ("Potencia referencial", "10,2 HP"), ("Fuerza referencial", "30,2 kN")], None, "weber-hpr-65"),
-  ("compactacion", "Compactación", "Rodillo compactador", "Compactación de suelo y pavimentación.", [], "rodillo.webp", "rodillo"),
-  ("compactacion", "Compactación", "Plancha compactadora", "Para asfalto, pavimentos, suelos y adoquinados.", [], "plancha.webp", "plancha"),
+  ("compactacion", "Compactación", "Rodillo compactador", "Compactación de suelo y pavimentación.", [], "rodillo", "rodillo"),
+  ("compactacion", "Compactación", "Plancha compactadora", "Para asfalto, pavimentos, suelos y adoquinados.", [], "plancha", "plancha"),
   ("compactacion", "Compactación", "Apisonadora", "Compactación de suelos, asfaltos y gravas.", [], None, "apisonadora"),
   ("corte", "Corte y demolición", "Cortadora de asfalto y concreto", "Cortes precisos en pisos, concreto y pavimentos.", [], None, "cortadora"),
   ("herramientas", "Escaleras y herramientas", "Escalera telescópica de fibra de vidrio", "Para trabajos en altura.", [], None, "escalera-telescopica"),
@@ -61,12 +61,14 @@ EQ = [
 ]
 CATS = [("todo", "Todos")] + list(dict.fromkeys((c, n) for c, n, *_ in EQ))
 
+DIM = {'articulada': (1000, 506), 'minicargador': (1000, 667), 'rodillo': (1000, 1017), 'plancha': (1000, 750)}
+
 def equipos_html():
     btns = "".join(f'<button type="button" data-f="{c}" aria-pressed="{"true" if c == "todo" else "false"}">{n}</button>' for c, n in CATS)
     items = []
     for cat, catn, nom, desc, specs, img, slug in EQ:
-        ph = (f'<img src="assets/img/{img}" width="1394" height="864" loading="lazy" alt="{nom}, foto referencial">' if img
-              else f'<div class="sin-foto-eq">Foto propia pendiente</div>')
+        ph = (f'<img src="assets/img/v2/{img}-1000.webp" width="{DIM[img][0]}" height="{DIM[img][1]}" loading="lazy" alt="{nom}, foto referencial">' if img
+              else f'<div class="sin-foto-eq" role="img" aria-label="{nom}, foto propia pendiente"><b>{nom}</b><span>Foto propia pendiente</span></div>')
         sp = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in specs) or '<div><dt>Ficha técnica</dt><dd>A pedido</dd></div>'
         items.append(f'''<article data-cat="{cat}" id="{slug}"><div class="ph">{ph}</div><p class="cat">{catn}</p><h3>{nom}</h3><p class="desc">{desc}</p><dl>{sp}</dl><a class="btn sec" href="cotizar.html#equipo-{slug}">Cotizar este equipo</a></article>''')
     return btns, "".join(items), len(EQ)

@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pedir cotización · Starenta</title>
+<title>Pedir cotización | Starenta</title>
 <meta name="claude:search" content="Formulario de cotización en tres pasos de Starenta para alquiler de andamios y equipos de construcción en Lima Norte; arma un resumen y lo envía por WhatsApp. Estilo técnico en azul y guinda.">
 <meta name="description" content="Cotiza el alquiler de andamios y equipos para tu obra en Lima Norte. Tres pasos y lo envías por WhatsApp.">
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <style>
 .coti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(32px,5vw,72px);padding-block:clamp(40px,6vw,72px) 96px;align-items:start}
-.coti h1{color:var(--azul);font-size:clamp(36px,5vw,60px)}
-.pasos{list-style:none;padding:0;margin:28px 0 36px;display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--linea);counter-reset:p}
+.portada{min-height:min(48svh,460px)}
+.portada>img{object-position:50% 60%}
+.coti h2.paso-tit{color:var(--azul);font-size:clamp(30px,3.6vw,44px)}
+.pasos{list-style:none;padding:0;margin:0 0 36px;display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--linea);counter-reset:p}
 .pasos li{padding-top:10px;font-weight:600;font-stretch:87%;color:var(--gris);font-size:15px;position:relative}
 .pasos li::before{content:"";position:absolute;top:-3px;left:0;right:0;height:3px}
 .pasos li.hecho::before,.pasos li.actual::before{background:var(--guinda)}
@@ -30,7 +32,7 @@ legend{font-weight:800;font-stretch:var(--cond);font-size:clamp(26px,2.6vw,32px)
 .bloque h3{font-size:22px;color:var(--azul);border-top:2px solid var(--azul);padding-top:14px}
 .nav-pasos{display:flex;gap:12px;justify-content:space-between;margin-top:32px;flex-wrap:wrap}
 .desde{font-size:14px;color:var(--guinda);font-weight:600}
-aside{position:sticky;top:100px;background:var(--cemento);padding:28px;display:grid;gap:16px}
+aside{position:sticky;top:100px;background:#fff;border:1px solid var(--linea);padding:28px;display:grid;gap:16px}
 aside h2{font-size:28px;color:var(--azul)}
 aside ul{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--gris)}
 .resumen{white-space:pre-wrap;background:#fff;border:1px solid var(--linea);padding:20px;font:400 15px/1.55 "Archivo";margin:0}
@@ -41,9 +43,17 @@ aside ul{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--gris)}
 </head>
 <body>
 {{HEADER:}}
-<main id="contenido" class="wrap coti">
-  <div>
+<main id="contenido">
+<section class="portada">
+  <img src="assets/img/v2/noche3-1000.webp" srcset="assets/img/v2/noche3-1000.webp 1000w, assets/img/v2/noche3-2000.webp 2000w" sizes="100vw" width="2000" height="1333" alt="" fetchpriority="high">
+  <div class="wrap">
+    <p class="miga"><a href="index.html">Inicio</a> / Cotización</p>
     <h1>Pide tu cotización</h1>
+    <p class="lead" style="color:#D4DCE5">Tres pasos. Al final armamos el resumen y lo envías por WhatsApp.</p>
+  </div>
+</section>
+<div class="papel"><div class="wrap coti">
+  <div>
     <ol class="pasos" aria-label="Pasos"><li class="actual">Qué necesitas</li><li>Detalles</li><li>Obra y contacto</li></ol>
     <form id="f" novalidate>
       <fieldset data-paso="1">
@@ -125,6 +135,7 @@ aside ul{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--gris)}
     <p class="num" style="font-weight:700;color:var(--azul)">991 991 047 · 963 982 529</p>
     <p class="ayuda">Lunes a sábado, de 8:00 a 18:00</p>
   </aside>
+</div></div>
 </main>
 {{FOOTER}}
 <script>
