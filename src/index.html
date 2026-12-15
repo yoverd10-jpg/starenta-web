@@ -23,12 +23,12 @@
 .capa-txt h1{max-width:11ch}
 .capa-txt .lead{max-width:44ch;color:#D4DCE5}
 .acciones{display:flex;flex-wrap:wrap;gap:12px}
-.regla{position:absolute;z-index:2;right:clamp(18px,3.2vw,48px);top:22svh;bottom:15svh;width:150px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:end;pointer-events:none}
+.regla{position:absolute;z-index:2;right:clamp(18px,3.2vw,48px);top:22svh;bottom:15svh;width:auto;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:end;pointer-events:none}
 .regla .tubo{position:relative;width:4px;height:100%;background:rgba(184,195,207,.2)}
 .regla .tubo::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 calc(12.5% - 1px),rgba(255,255,255,.55) calc(12.5% - 1px) 12.5%);width:12px;left:-4px}
 #h-barra{position:absolute;inset:0;background:#fff;transform-origin:bottom;transform:scaleY(0)}
 .regla .lect{display:grid;gap:2px}
-#h-actual{font-weight:700;font-stretch:110%;letter-spacing:-.03em;font-size:clamp(28px,3vw,42px);line-height:1;white-space:nowrap;min-width:5.2em}
+#h-actual{font-weight:700;font-stretch:110%;letter-spacing:-.03em;font-size:clamp(28px,3vw,42px);line-height:1;white-space:nowrap}
 .regla small{color:var(--acero);font-size:14px;font-stretch:100%}
 .pasos3d{position:absolute;z-index:2;left:0;right:0;bottom:clamp(28px,7svh,72px);margin:0 auto;list-style:none;max-width:var(--wrap);padding-inline:var(--gut);height:130px;pointer-events:none}
 .pasos3d li{position:absolute;left:var(--gut);bottom:0;max-width:440px;display:grid;gap:8px;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
@@ -72,6 +72,11 @@
 .seg label{display:flex;align-items:center;justify-content:center;min-height:48px;cursor:pointer;color:#fff;background:transparent}
 .seg input:checked+label{background:#fff;color:var(--azul-900)}
 .seg input:focus-visible+label{outline:3px solid #fff;outline-offset:-5px;box-shadow:inset 0 0 0 5px var(--azul-900)}
+.medidas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.medidas .campo:last-child{grid-column:1/-1}
+.plano input[type=number]{font-size:20px;font-weight:600}
+.claro-err{color:#FFB3BF}
+.desc-conf{font-size:15px;color:#fff;border-left:3px solid #E0697C;padding:6px 0 6px 12px}
 .rango{display:grid;gap:4px}
 .rango .fila{display:flex;justify-content:space-between;align-items:baseline}
 .rango output{font-weight:700;font-stretch:110%;letter-spacing:-.02em;font-size:28px;color:#fff}
@@ -87,7 +92,10 @@
 #elev .vert{stroke:#fff;stroke-width:2.6}
 #elev .hor{stroke:var(--acero);stroke-width:1.2}
 #elev .plat{stroke:#E0697C;stroke-width:5}
-#elev .diag{stroke:#6F8199;stroke-width:1.3}
+#elev .diag{stroke:#8EA2BC;stroke-width:1.3}
+#elev .esc{stroke:#E8C9A0;stroke-width:1.6}
+#elev .tram{stroke:#E8C9A0;stroke-width:7}
+#elev .vista{fill:var(--acero);font-family:"Mona Sans";font-weight:600}
 #elev .ros{fill:#fff}
 #elev .hus{stroke:var(--acero);stroke-width:2}
 #elev .suelo{stroke:#fff;stroke-width:2}
@@ -98,6 +106,9 @@
 #elev.anim .plat{animation-delay:.6s}
 #elev.anim .diag{animation-delay:.9s}
 @keyframes trazo{to{stroke-dashoffset:0}}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:0 16px 14px;font-size:14px;color:var(--acero);margin:0}
+.leyenda span{display:inline-block;width:22px;height:4px;margin-right:-10px}
+.l-plat{background:#E0697C}.l-tram{background:#E8C9A0}.l-diag{background:#8EA2BC;height:2px!important}
 @media (max-width:900px){.config{grid-template-columns:1fr}.lienzo{order:-1}}
 
 /* ---------- Sistemas: foto fija y lista ---------- */
@@ -221,7 +232,7 @@
   <div class="wrap">
     <div class="cab">
       <h2 id="t-config">Dibuja tu andamio antes de cotizar</h2>
-      <p class="lead">Mueve la altura y el largo. El esquema usa niveles de 2,00 m y tramos de 2,57 m, como una modulación real. La modulación final y el despiece los define nuestro equipo con tu obra.</p>
+      <p class="lead">Elige fachada o torre y escribe el largo, el ancho y la altura. El esquema dibuja el frente y el costado con niveles de 2,00 m, diagonales en cruz y tramo de acceso con trampillas. La modulación final y el despiece los define nuestro equipo con tu obra.</p>
     </div>
     <div class="config">
       <form class="panel" onsubmit="return false">
@@ -232,26 +243,25 @@
             <input type="radio" name="c-tipo" id="t-torre" value="torre"><label for="t-torre">Torre</label>
           </div>
         </fieldset>
-        <div class="rango">
-          <div class="fila"><label for="c-alto">Altura de trabajo</label><output id="o-alto" for="c-alto" class="num">12,00 m</output></div>
-          <input type="range" id="c-alto" min="2" max="40" step="0.5" value="12">
+        <div class="medidas">
+          <div class="campo"><label for="c-largo">Largo (m)</label><input id="c-largo" type="number" inputmode="decimal" min="0.5" max="100" step="0.01" value="20" aria-describedby="e-medidas"></div>
+          <div class="campo"><label for="c-ancho">Ancho (m)</label><input id="c-ancho" type="number" inputmode="decimal" min="0.5" max="3.07" step="0.01" value="1.09" aria-describedby="e-medidas"></div>
+          <div class="campo"><label for="c-alto">Altura de trabajo (m)</label><input id="c-alto" type="number" inputmode="decimal" min="2" max="60" step="0.1" value="12" aria-describedby="e-medidas"></div>
         </div>
-        <div class="rango" id="fila-largo">
-          <div class="fila"><label for="c-largo">Largo de fachada</label><output id="o-largo" for="c-largo" class="num">20,00 m</output></div>
-          <input type="range" id="c-largo" min="2.5" max="60" step="0.5" value="20">
-        </div>
+        <p class="error claro-err" id="e-medidas" role="alert" hidden></p>
         <dl class="res num">
           <div><dt>Niveles de 2,00 m</dt><dd id="r-niveles">6</dd></div>
-          <div><dt>Tramos de 2,57 m</dt><dd id="r-tramos">8</dd></div>
+          <div><dt id="r-tramos-l">Tramos de 2,57 m</dt><dd id="r-tramos">8</dd></div>
           <div><dt>Largo modulado</dt><dd id="r-lmod">20,56 m</dd></div>
           <div><dt id="r-area-l">Superficie de fachada</dt><dd id="r-area">240 m²</dd></div>
         </dl>
+        <p class="desc-conf" id="r-desc" aria-live="polite"></p>
         <div class="acciones"><a class="btn" href="cotizar.html" id="cotizar-config">Cotizar este andamio</a><button class="btn sec" type="button" id="restablecer">Restablecer medidas</button></div>
         <p class="ayuda">Esquema referencial. El despiece no se publica: lo prepara nuestro equipo con tu plano o tus medidas.</p>
       </form>
       <div class="lienzo">
-        <span class="rot">Elevación, esquema</span>
         <svg id="elev" viewBox="0 0 1000 620" role="img" aria-label="Esquema de andamio"></svg>
+        <p class="leyenda"><span class="l-plat"></span>Plataforma <span class="l-tram"></span>Trampilla y escalera <span class="l-diag"></span>Diagonal en cruz</p>
       </div>
     </div>
   </div>

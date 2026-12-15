@@ -78,7 +78,11 @@ aside ul{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--gris)}
           </div>
           <div class="dos">
             <div class="campo"><label for="alto">Altura de trabajo (m)</label><input id="alto" name="alto" type="number" inputmode="decimal" min="1" max="100" step="0.5" placeholder="12"></div>
-            <div class="campo"><label for="largo">Largo de fachada (m)</label><input id="largo" name="largo" type="number" inputmode="decimal" min="1" max="300" step="0.5" placeholder="20"><span class="ayuda">Déjalo vacío si es una torre.</span></div>
+            <div class="campo"><label for="largo">Largo (m)</label><input id="largo" name="largo" type="number" inputmode="decimal" min="0.5" max="300" step="0.01" placeholder="20"></div>
+          </div>
+          <div class="dos">
+            <div class="campo"><label for="ancho">Ancho (m)</label><input id="ancho" name="ancho" type="number" inputmode="decimal" min="0.5" max="10" step="0.01" placeholder="1,09"></div>
+            <div class="campo"><label for="forma">Forma</label><select id="forma" name="forma"><option>Fachada</option><option>Torre</option></select></div>
           </div>
         </div>
         <div class="bloque" id="b-equipos" hidden>
@@ -152,7 +156,7 @@ aside ul{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--gris)}
   if (h.startsWith('equipo-')) { f.querySelector('input[value=Equipos]').checked = true; $('equipo').value = h.slice(7); }
   else if (cfg || h === 'andamio') {
     f.querySelector('input[value=Andamio]').checked = true;
-    if (cfg) { $('alto').value = cfg.alto; if (cfg.largo) $('largo').value = cfg.largo; if (cfg.tipo === 'torre') $('sistema').value = 'Torre móvil'; $('desde-config').hidden = false; }
+    if (cfg) { $('alto').value = cfg.alto; if (cfg.largo) $('largo').value = cfg.largo; if (cfg.ancho) $('ancho').value = cfg.ancho; $('forma').value = cfg.tipo === 'torre' ? 'Torre' : 'Fachada'; $('desde-config').hidden = false; }
   }
 
   function err(id, show) { $(id).hidden = !show; const inp = document.querySelector(`[aria-describedby~="${id}"]`); if (inp) inp.setAttribute('aria-invalid', show); return show; }
@@ -172,7 +176,9 @@ aside ul{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--gris)}
     if (q.includes('Andamio')) {
       L.push('', 'ANDAMIO', 'Sistema: ' + val('sistema'), 'Trabajo: ' + val('trabajo'));
       if (val('alto')) L.push('Altura de trabajo: ' + val('alto').replace('.', ',') + ' m');
-      if (val('largo')) L.push('Largo de fachada: ' + val('largo').replace('.', ',') + ' m');
+      L.push('Forma: ' + val('forma'));
+      if (val('largo')) L.push('Largo: ' + val('largo').replace('.', ',') + ' m');
+      if (val('ancho')) L.push('Ancho: ' + val('ancho').replace('.', ',') + ' m');
     }
     if (q.includes('Equipos')) L.push('', 'EQUIPO', $('equipo').selectedOptions[0].text + ' x ' + (val('cant') || 1));
     L.push('', 'Inicio: ' + (val('inicio') ? val('inicio').split('-').reverse().join('/') : 'por definir'), 'Tiempo de alquiler: ' + val('plazo'));
