@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedir cotización · Starenta</title>
+<meta name="claude:search" content="Formulario de cotización en tres pasos de Starenta para alquiler de andamios y equipos de construcción en Lima Norte; arma un resumen y lo envía por WhatsApp. Estilo técnico en azul y guinda.">
+<meta name="description" content="Cotiza el alquiler de andamios y equipos para tu obra en Lima Norte. Tres pasos y lo envías por WhatsApp.">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.coti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(32px,5vw,72px);padding-block:clamp(40px,6vw,72px) 96px;align-items:start}
+.coti h1{color:var(--azul);font-size:clamp(36px,5vw,60px)}
+.pasos{list-style:none;padding:0;margin:28px 0 36px;display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--linea);counter-reset:p}
+.pasos li{padding-top:10px;font-weight:600;font-stretch:87%;color:var(--gris);font-size:15px;position:relative}
+.pasos li::before{content:"";position:absolute;top:-3px;left:0;right:0;height:3px}
+.pasos li.hecho::before,.pasos li.actual::before{background:var(--guinda)}
+.pasos li.actual{color:var(--azul)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:22px}
+legend{font-weight:800;font-stretch:var(--cond);font-size:clamp(26px,2.6vw,32px);color:var(--azul);margin-bottom:18px;padding:0}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opciones label{display:grid;grid-template-columns:24px 1fr;gap:4px 12px;align-items:start;padding:16px;border:1px solid #AEB8C4;border-radius:2px;cursor:pointer;background:#fff;font-weight:400;color:var(--tinta)}
+.opciones label b{font-weight:800;font-stretch:var(--cond);font-size:22px;color:var(--azul);line-height:1.1}
+.opciones label span{grid-column:2;color:var(--gris);font-size:15px}
+.opciones input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:var(--guinda)}
+.opciones label:has(input:checked){border-color:var(--guinda);box-shadow:inset 0 0 0 1px var(--guinda);background:#FBF6F7}
+.bloque[hidden]{display:none}
+.bloque{display:grid;gap:18px;padding-top:6px}
+.bloque h3{font-size:22px;color:var(--azul);border-top:2px solid var(--azul);padding-top:14px}
+.nav-pasos{display:flex;gap:12px;justify-content:space-between;margin-top:32px;flex-wrap:wrap}
+.desde{font-size:14px;color:var(--guinda);font-weight:600}
+aside{position:sticky;top:100px;background:var(--cemento);padding:28px;display:grid;gap:16px}
+aside h2{font-size:28px;color:var(--azul)}
+aside ul{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--gris)}
+.resumen{white-space:pre-wrap;background:#fff;border:1px solid var(--linea);padding:20px;font:400 15px/1.55 "Archivo";margin:0}
+#aviso{min-height:24px}
+@media (max-width:900px){.coti{grid-template-columns:1fr}aside{position:static}}
+@media (max-width:560px){.dos,.opciones{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+{{HEADER:}}
+<main id="contenido" class="wrap coti">
+  <div>
+    <h1>Pide tu cotización</h1>
+    <ol class="pasos" aria-label="Pasos"><li class="actual">Qué necesitas</li><li>Detalles</li><li>Obra y contacto</li></ol>
+    <form id="f" novalidate>
+      <fieldset data-paso="1">
+        <legend>¿Qué necesitas para tu obra?</legend>
+        <div class="opciones" role="group" aria-describedby="e-que">
+          <label><input type="checkbox" name="que" value="Andamio"><b>Andamio</b><span>Multidireccional, Acrow o torre móvil</span></label>
+          <label><input type="checkbox" name="que" value="Equipos"><b>Equipos</b><span>Plataformas, minicargador, compactación y más</span></label>
+          <label><input type="checkbox" name="que" value="Montaje y desmontaje"><b>Montaje</b><span>Nuestro equipo monta y desmonta</span></label>
+          <label><input type="checkbox" name="que" value="Capacitación y constancias"><b>Constancias</b><span>Operatividad y capacitación de operadores</span></label>
+        </div>
+        <p class="error" id="e-que" hidden>Elige al menos una opción para continuar.</p>
+      </fieldset>
+
+      <fieldset data-paso="2" hidden>
+        <legend>Cuéntanos los detalles</legend>
+        <div class="bloque" id="b-andamio" hidden>
+          <h3>Andamio</h3>
+          <p class="desde" id="desde-config" hidden>Medidas traídas del configurador. Puedes cambiarlas.</p>
+          <div class="dos">
+            <div class="campo"><label for="sistema">Sistema</label><select id="sistema" name="sistema"><option>Multidireccional</option><option>Acrow convencional</option><option>Torre móvil</option><option>No sé, recomiéndenme</option></select></div>
+            <div class="campo"><label for="trabajo">Tipo de trabajo</label><select id="trabajo" name="trabajo"><option>Fachada</option><option>Mantenimiento o pintura</option><option>Interiores o techos</option><option>Estructura</option><option>Industrial</option><option>Otro</option></select></div>
+          </div>
+          <div class="dos">
+            <div class="campo"><label for="alto">Altura de trabajo (m)</label><input id="alto" name="alto" type="number" inputmode="decimal" min="1" max="100" step="0.5" placeholder="12"></div>
+            <div class="campo"><label for="largo">Largo de fachada (m)</label><input id="largo" name="largo" type="number" inputmode="decimal" min="1" max="300" step="0.5" placeholder="20"><span class="ayuda">Déjalo vacío si es una torre.</span></div>
+          </div>
+        </div>
+        <div class="bloque" id="b-equipos" hidden>
+          <h3>Equipos</h3>
+          <div class="dos">
+            <div class="campo"><label for="equipo">Equipo</label><select id="equipo" name="equipo">{{OPCIONES_EQ}}</select></div>
+            <div class="campo"><label for="cant">Cantidad</label><input id="cant" name="cant" type="number" inputmode="numeric" min="1" value="1"></div>
+          </div>
+        </div>
+        <div class="dos">
+          <div class="campo"><label for="inicio">Fecha de inicio</label><input id="inicio" name="inicio" type="date"></div>
+          <div class="campo"><label for="plazo">Tiempo de alquiler</label><select id="plazo" name="plazo"><option>Menos de una semana</option><option>1 a 2 semanas</option><option selected>Un mes</option><option>2 a 3 meses</option><option>Más de 3 meses</option><option>Aún no lo sé</option></select></div>
+        </div>
+      </fieldset>
+
+      <fieldset data-paso="3" hidden>
+        <legend>Obra y contacto</legend>
+        <div class="dos">
+          <div class="campo"><label for="distrito">Distrito de la obra</label><select id="distrito" name="distrito"><option>Los Olivos</option><option>San Martín de Porres</option><option>Independencia</option><option>Comas</option><option>Carabayllo</option><option>Puente Piedra</option><option>Santa Rosa</option><option>Ancón</option><option>Otro distrito de Lima</option><option>Fuera de Lima</option></select></div>
+          <div class="campo"><label for="ref">Dirección o referencia</label><input id="ref" name="ref" autocomplete="street-address" placeholder="Opcional"></div>
+        </div>
+        <div class="dos">
+          <div class="campo"><label for="nombre">Nombre *</label><input id="nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre"><span class="error" id="e-nombre" hidden>Escribe tu nombre.</span></div>
+          <div class="campo"><label for="cel">Celular *</label><input id="cel" name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="9 dígitos" required aria-describedby="e-cel"><span class="error" id="e-cel" hidden>Escribe un celular de 9 dígitos que empiece con 9.</span></div>
+        </div>
+        <div class="dos">
+          <div class="campo"><label for="empresa">Empresa</label><input id="empresa" name="empresa" autocomplete="organization" placeholder="Opcional"></div>
+          <div class="campo"><label for="ruc">RUC</label><input id="ruc" name="ruc" inputmode="numeric" placeholder="Opcional, 11 dígitos" aria-describedby="e-ruc"><span class="error" id="e-ruc" hidden>El RUC tiene 11 dígitos.</span></div>
+        </div>
+        <div class="campo"><label for="nota">Comentarios</label><textarea id="nota" name="nota" rows="3" placeholder="Por ejemplo: acceso a la obra, horario de entrega, si hay volados o techos"></textarea><span class="ayuda">¿Tienes plano o fotos? Los adjuntas en el chat de WhatsApp al terminar.</span></div>
+      </fieldset>
+
+      <section data-paso="4" hidden aria-labelledby="t-res">
+        <h2 id="t-res" style="font-size:32px;color:var(--azul);margin-bottom:16px">Tu pedido está listo</h2>
+        <pre class="resumen" id="resumen"></pre>
+        <div class="nav-pasos" style="justify-content:flex-start">
+          <a class="btn" id="enviar-wa" href="#" rel="noopener">{{ICON_WA}}Enviar por WhatsApp</a>
+          <button class="btn sec" type="button" id="copiar">Copiar resumen</button>
+          <button class="btn sec" type="button" id="editar">Editar</button>
+        </div>
+        <p id="aviso" class="ayuda" aria-live="polite"></p>
+        <p class="nota-proto">En este prototipo el pedido sale por tu WhatsApp y no se guarda en ningún servidor. El envío directo al correo de Starenta necesita un servicio de formularios o un backend.</p>
+      </section>
+
+      <div class="nav-pasos" id="botones">
+        <button class="btn sec" type="button" id="atras" hidden>Volver</button>
+        <button class="btn" type="submit" id="sig">Continuar</button>
+      </div>
+    </form>
+  </div>
+  <aside aria-labelledby="t-aside">
+    <h2 id="t-aside">Para cotizar más rápido</h2>
+    <ul><li>Altura de trabajo y largo de la fachada</li><li>Plano, croquis o fotos de la zona</li><li>Si hay volados, techos o desniveles</li><li>Fecha en que necesitas el andamio en obra</li></ul>
+    <p class="num" style="font-weight:700;color:var(--azul)">991 991 047 · 963 982 529</p>
+    <p class="ayuda">Lunes a sábado, de 8:00 a 18:00</p>
+  </aside>
+</main>
+{{FOOTER}}
+<script>
+{
+  const f = document.getElementById('f'), $ = id => document.getElementById(id);
+  const sets = [...f.querySelectorAll('[data-paso]')], marcas = [...document.querySelectorAll('.pasos li')];
+  let paso = 1;
+  const val = n => (f.elements[n] && f.elements[n].value || '').trim();
+  const que = () => [...f.querySelectorAll('input[name=que]:checked')].map(i => i.value);
+
+  // Precarga desde el configurador o desde un equipo
+  let cfg = null; try { cfg = JSON.parse(sessionStorage.getItem('st-config')); } catch (e) {}
+  const h = location.hash.slice(1);
+  if (h.startsWith('equipo-')) { f.querySelector('input[value=Equipos]').checked = true; $('equipo').value = h.slice(7); }
+  else if (cfg || h === 'andamio') {
+    f.querySelector('input[value=Andamio]').checked = true;
+    if (cfg) { $('alto').value = cfg.alto; if (cfg.largo) $('largo').value = cfg.largo; if (cfg.tipo === 'torre') $('sistema').value = 'Torre móvil'; $('desde-config').hidden = false; }
+  }
+
+  function err(id, show) { $(id).hidden = !show; const inp = document.querySelector(`[aria-describedby~="${id}"]`); if (inp) inp.setAttribute('aria-invalid', show); return show; }
+  function valida() {
+    if (paso === 1) return !err('e-que', que().length === 0);
+    if (paso === 3) {
+      const e1 = err('e-nombre', val('nombre').length < 2);
+      const e2 = err('e-cel', !/^9\d{8}$/.test(val('cel').replace(/\D/g, '').replace(/^51(?=9\d{8}$)/, '')));
+      const r = val('ruc').replace(/\D/g, ''); const e3 = err('e-ruc', r.length > 0 && r.length !== 11);
+      const bad = f.querySelector('[aria-invalid=true]'); if (bad) bad.focus();
+      return !(e1 || e2 || e3);
+    }
+    return true;
+  }
+  function texto() {
+    const q = que(), L = ['Hola Starenta, quiero cotizar:', '', 'Necesito: ' + q.join(', ')];
+    if (q.includes('Andamio')) {
+      L.push('', 'ANDAMIO', 'Sistema: ' + val('sistema'), 'Trabajo: ' + val('trabajo'));
+      if (val('alto')) L.push('Altura de trabajo: ' + val('alto').replace('.', ',') + ' m');
+      if (val('largo')) L.push('Largo de fachada: ' + val('largo').replace('.', ',') + ' m');
+    }
+    if (q.includes('Equipos')) L.push('', 'EQUIPO', $('equipo').selectedOptions[0].text + ' x ' + (val('cant') || 1));
+    L.push('', 'Inicio: ' + (val('inicio') ? val('inicio').split('-').reverse().join('/') : 'por definir'), 'Tiempo de alquiler: ' + val('plazo'));
+    L.push('', 'OBRA', 'Distrito: ' + val('distrito') + (val('ref') ? ' (' + val('ref') + ')' : ''));
+    L.push('', 'CONTACTO', val('nombre') + (val('empresa') ? ' · ' + val('empresa') : '') + (val('ruc') ? ' · RUC ' + val('ruc') : ''), 'Celular: ' + val('cel'));
+    if (val('nota')) L.push('', 'Comentarios: ' + val('nota'));
+    return L.join('\n');
+  }
+  function ir(n) {
+    paso = n;
+    sets.forEach(s => s.hidden = +s.dataset.paso !== n);
+    marcas.forEach((m, i) => { m.className = i + 1 < n ? 'hecho' : i + 1 === n ? 'actual' : ''; m.toggleAttribute('aria-current', i + 1 === n); });
+    $('b-andamio').hidden = !que().includes('Andamio');
+    $('b-equipos').hidden = !que().includes('Equipos');
+    $('atras').hidden = n === 1;
+    $('botones').hidden = n === 4;
+    $('sig').textContent = n === 3 ? 'Ver resumen' : 'Continuar';
+    if (n === 4) { const t = texto(); $('resumen').textContent = t; $('enviar-wa').href = ST.waLink(t); }
+    const foco = sets[n - 1].querySelector('legend, h2'); if (foco) { foco.tabIndex = -1; foco.focus({ preventScroll: true }); }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  f.addEventListener('submit', e => { e.preventDefault(); if (valida()) ir(paso + 1); });
+  $('atras').addEventListener('click', () => ir(paso - 1));
+  $('editar').addEventListener('click', () => ir(3));
+  $('copiar').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('resumen').textContent); $('aviso').textContent = 'Resumen copiado. Pégalo en WhatsApp o en un correo a Starenta.'; }
+    catch (e) { $('aviso').textContent = 'Tu navegador no dejó copiar. Selecciona el texto del resumen y cópialo.'; }
+  });
+  f.querySelectorAll('input[name=que]').forEach(i => i.addEventListener('change', () => err('e-que', false)));
+}
+</script>
+</body>
+</html>

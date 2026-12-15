@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starenta · Alquiler de andamios multidireccionales en Lima Norte</title>
+<meta name="claude:search" content="Prototipo de la web corporativa de Starenta, empresa de alquiler de andamios multidireccionales y equipos para construcción en Los Olivos, Lima Norte. Incluye un configurador que dibuja el esquema del andamio, sistemas, proceso de trabajo, constancias y cotización por WhatsApp. Estilo técnico de plano de obra en azul y guinda.">
+<meta name="description" content="Alquiler de andamios multidireccionales, Acrow y torres móviles en Lima Norte, con modulación técnica, montaje y desmontaje. También plataformas elevadoras, minicargador y compactación.">
+<meta property="og:title" content="Starenta · Andamios modulados para tu obra">
+<meta property="og:description" content="Alquiler de andamios y equipos para construcción desde Los Olivos, para Lima Norte.">
+<meta property="og:image" content="assets/img/hero.webp">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:calc(100svh - 77px);max-height:900px;border-bottom:1px solid var(--linea)}
+.hero .txt{padding:clamp(40px,6vw,88px) var(--gut) 48px max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)));display:flex;flex-direction:column;justify-content:center;gap:28px}
+.hero h1{color:var(--azul);max-width:12ch}
+.hero .acciones{display:flex;flex-wrap:wrap;gap:12px}
+.hero .hechos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--azul);margin-top:8px}
+.hero .hechos li{list-style:none;padding:14px 14px 0 0;font-weight:700;font-stretch:87%;color:var(--azul);line-height:1.25}
+.hero .hechos li+li{padding-left:14px;border-left:1px solid var(--linea)}
+.hero .hechos{padding:0;margin-block:8px 0}
+.hero figure{margin:0;position:relative;background:#2F6FA6;overflow:hidden}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.hero figcaption{position:absolute;left:0;bottom:0;background:var(--azul-900);color:#fff;padding:14px 18px;font-size:14px;font-stretch:87%;max-width:min(380px,100%)}
+.hero figcaption b{display:block;font-size:16px}
+.hero .marca-cota{position:absolute;right:28px;top:22%;bottom:22%;width:56px;color:#fff}
+.hero .marca-cota line{stroke:#fff;stroke-width:1.5}
+.hero .marca-cota text{fill:#fff;font:600 15px "Archivo";font-stretch:87%}
+@media (max-width:900px){.hero{grid-template-columns:1fr;max-height:none;min-height:0}.hero figure{height:56vw;min-height:260px;order:-1}.hero .txt{padding:32px var(--gut) 40px}.hero .marca-cota{display:none}}
+@media (max-width:520px){.hero .hechos{grid-template-columns:1fr}.hero .hechos li+li{border-left:0;padding-left:0;border-top:1px solid var(--linea);padding-block:10px}.hero .hechos li{padding-block:10px}}
+</style>
+</head>
+<body>
+{{HEADER:inicio}}
+<main id="contenido">
+
+<section class="hero">
+  <div class="txt">
+    <p class="cota izq">Desde Los Olivos, para las obras de Lima Norte</p>
+    <h1>Andamios multidireccionales, modulados para tu obra</h1>
+    <p class="lead">Alquilamos andamios y equipos para construcción. Antes de despachar, nuestro equipo técnico arma la modulación en plano y revisa cada pedido antes de que salga del almacén.</p>
+    <div class="acciones">
+      <a class="btn" href="cotizar.html">Pedir cotización</a>
+      <a class="btn sec" href="#config">Dibuja tu andamio</a>
+    </div>
+    <ul class="hechos">
+      <li>Modulación y despiece en plano</li>
+      <li>Montaje y desmontaje</li>
+      <li>Constancias verificables por QR</li>
+    </ul>
+  </div>
+  <figure>
+    <picture><source media="(max-width:900px)" srcset="assets/img/hero-800.webp"><img src="assets/img/hero.webp" width="1394" height="864" alt="Nudo de roseta de un andamio multidireccional galvanizado contra el cielo" fetchpriority="high"></picture>
+    <svg class="marca-cota" viewBox="0 0 56 400" preserveAspectRatio="none" aria-hidden="true"><line x1="20" y1="0" x2="20" y2="400"/><line x1="10" y1="0" x2="30" y2="0"/><line x1="10" y1="400" x2="30" y2="400"/></svg>
+    <figcaption><b>La roseta</b>Cada 0,50 m, el vertical recibe hasta ocho conexiones. De ahí sale la libertad del multidireccional. <span style="opacity:.7">Foto referencial</span></figcaption>
+  </figure>
+</section>
+
+<style>
+.config{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{display:grid;gap:22px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid #AEB8C4;border-radius:2px;overflow:hidden}
+.seg{position:relative}.seg input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0;left:0;top:0}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:46px;cursor:pointer;color:var(--azul);background:#fff}
+.seg input:checked+label{background:var(--azul);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--guinda);outline-offset:-3px}
+.rango{display:grid;gap:4px}
+.rango .fila{display:flex;justify-content:space-between;align-items:baseline}
+.rango output{font-weight:800;font-stretch:var(--cond);font-size:28px;color:var(--azul)}
+.res{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--azul)}
+.res div{padding:12px 0;border-bottom:1px solid var(--linea)}
+.res dt{font-size:14px;color:var(--gris);font-stretch:87%}
+.res dd{margin:0;font-weight:800;font-stretch:var(--cond);font-size:30px;color:var(--azul);line-height:1.1}
+.lienzo{background:#fff;border:1px solid var(--linea);position:relative}
+.lienzo .rot{position:absolute;left:16px;top:12px;font-size:13px;color:var(--gris);font-stretch:87%}
+#elev{width:100%;height:auto;display:block}
+#elev .vert{stroke:var(--azul);stroke-width:2.6}
+#elev .hor{stroke:var(--azul);stroke-width:1.2}
+#elev .plat{stroke:var(--guinda);stroke-width:5}
+#elev .diag{stroke:#7A889A;stroke-width:1.3}
+#elev .ros{fill:var(--azul)}
+#elev .hus{stroke:var(--gris);stroke-width:2}
+#elev .suelo{stroke:var(--tinta);stroke-width:2}
+#elev .pers{stroke:var(--gris);stroke-width:2;fill:none}
+#elev .cota-svg line{stroke:var(--gris);stroke-width:1.2}
+#elev .cota-svg text{fill:var(--tinta);font-family:"Archivo";font-weight:700;font-stretch:87%}
+#elev.anim line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:trazo 1.6s ease-out forwards}
+#elev.anim .plat{animation-delay:.6s}
+#elev.anim .diag{animation-delay:.9s}
+@keyframes trazo{to{stroke-dashoffset:0}}
+@media (max-width:900px){.config{grid-template-columns:1fr}.lienzo{order:-1}}
+</style>
+<section class="campo-cemento sec-pad" id="config" aria-labelledby="t-config">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-config">Dibuja tu andamio antes de cotizar</h2>
+      <p class="lead">Mueve la altura y el largo. El esquema usa niveles de 2,00 m y tramos de 2,57 m, como una modulación real. Nuestro equipo técnico define la modulación final y el despiece para tu obra.</p>
+    </div>
+    <div class="config">
+      <form class="panel" onsubmit="return false">
+        <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px">
+          <legend class="lbl" style="padding:0;margin-bottom:8px">Tipo de andamio</legend>
+          <div class="seg">
+            <input type="radio" name="c-tipo" id="t-fachada" value="fachada" checked><label for="t-fachada">Fachada</label>
+            <input type="radio" name="c-tipo" id="t-torre" value="torre"><label for="t-torre">Torre</label>
+          </div>
+        </fieldset>
+        <div class="rango">
+          <div class="fila"><label for="c-alto">Altura de trabajo</label><output id="o-alto" for="c-alto" class="num">12,00 m</output></div>
+          <input type="range" id="c-alto" min="2" max="40" step="0.5" value="12">
+        </div>
+        <div class="rango" id="fila-largo">
+          <div class="fila"><label for="c-largo">Largo de fachada</label><output id="o-largo" for="c-largo" class="num">20,00 m</output></div>
+          <input type="range" id="c-largo" min="2.5" max="60" step="0.5" value="20">
+        </div>
+        <dl class="res num" style="margin:0">
+          <div><dt>Niveles de 2,00 m</dt><dd id="r-niveles">6</dd></div>
+          <div><dt>Tramos de 2,57 m</dt><dd id="r-tramos">8</dd></div>
+          <div><dt>Largo modulado</dt><dd id="r-lmod">20,56 m</dd></div>
+          <div><dt id="r-area-l">Superficie de fachada</dt><dd id="r-area">240 m²</dd></div>
+        </dl>
+        <a class="btn" href="cotizar.html" id="cotizar-config">Cotizar este andamio</a>
+        <p class="ayuda">Esquema referencial. El despiece no se publica: lo prepara nuestro equipo con tu plano o tus medidas.</p>
+      </form>
+      <div class="lienzo">
+        <span class="rot">Elevación · esquema</span>
+        <svg id="elev" viewBox="0 0 1000 620" role="img" aria-label="Esquema de andamio"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-pad" id="servicios" aria-labelledby="t-sis">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-sis">Un sistema para cada tipo de obra</h2>
+      <p class="lead">El multidireccional es nuestra línea principal. Si tu obra pide otra solución, te lo decimos al revisar tus medidas.</p>
+    </div>
+    <table class="tabla">
+      <thead><tr><th>Sistema</th><th>Para qué obras</th><th>Lo que hacemos</th></tr></thead>
+      <tbody>
+        <tr><td>Multidireccional</td><td data-l="Para qué obras">Fachadas, estructuras, geometrías irregulares, accesos con escalera y torres. Conexiones de roseta cada 0,50 m.</td><td data-l="Lo que hacemos">Modulación en plano, despiece, montaje, desmontaje y constancia de operatividad.</td></tr>
+        <tr><td>Acrow convencional</td><td data-l="Para qué obras">Trabajos generales, mantenimiento y fachadas sencillas.</td><td data-l="Lo que hacemos">Alquiler, montaje y desmontaje.</td></tr>
+        <tr><td>Torres móviles</td><td data-l="Para qué obras">Interiores, techos y mantenimiento donde la torre se desplaza. Husillo móvil normado con rueda.</td><td data-l="Lo que hacemos">Alquiler y armado según la altura de trabajo.</td></tr>
+        <tr><td>Andamio colgante</td><td data-l="Para qué obras">Trabajos en fachadas altas desde la azotea.</td><td data-l="Lo que hacemos">Capacitación de operadores con constancia.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:28px"><a class="btn sec" href="andamios.html">Ver sistemas y piezas</a></p>
+  </div>
+</section>
+
+<style>
+.niveles{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;border-left:3px solid #8EA0B6}
+.niveles li{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.3fr);gap:8px 32px;padding:22px 0 22px 24px;border-top:1px solid rgba(255,255,255,.16);position:relative}
+.niveles li::before{content:"";position:absolute;left:-9px;top:28px;width:15px;height:15px;border-radius:50%;background:var(--azul-900);border:3px solid #8EA0B6}
+.niveles .cota-n{font-stretch:87%;color:#9FB0C5;font-variant-numeric:tabular-nums;font-size:15px;padding-top:4px}
+.niveles h3{color:#fff;font-size:clamp(22px,2.2vw,28px)}
+.niveles p{color:#C9D2DE}
+.niveles li:last-child h3{color:#fff}
+@media (max-width:760px){.niveles li{grid-template-columns:1fr}.niveles .cota-n{padding:0}}
+</style>
+<section class="campo-azul sec-pad" aria-labelledby="t-proc">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-proc">Cómo armamos una obra, nivel por nivel</h2>
+      <p class="lead">Del primer mensaje al desmontaje. Se lee de abajo hacia arriba, como se monta un andamio.</p>
+    </div>
+    <ol class="niveles">
+      <li><span class="cota-n">Nivel ±0,00</span><h3>Nos cuentas tu obra</h3><p>Por WhatsApp, formulario o visita técnica: altura, largo, tipo de trabajo, plano o fotos.</p></li>
+      <li><span class="cota-n">Nivel +2,00</span><h3>Modulamos en plano</h3><p>Dibujamos la configuración del andamio y su despiece en CAD.</p></li>
+      <li><span class="cota-n">Nivel +4,00</span><h3>Cotizamos</h3><p>La cotización sale de esa modulación, pieza por pieza.</p></li>
+      <li><span class="cota-n">Nivel +6,00</span><h3>Despachamos desde Los Olivos</h3><p>Preparamos el pedido en almacén y lo revisamos contra el despiece antes de que salga.</p></li>
+      <li><span class="cota-n">Nivel +8,00</span><h3>Montamos, si lo necesitas</h3><p>Nuestro equipo monta y desmonta según la modulación aprobada.</p></li>
+      <li><span class="cota-n">Nivel +10,00</span><h3>Dejamos constancia</h3><p>Constancia de operatividad del andamio y capacitación de tus operadores, verificables por QR.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.eq{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto;gap:24px}
+.eq a{text-decoration:none;display:grid;gap:12px}
+.eq a:first-child{grid-row:span 2;grid-template-rows:1fr auto auto}
+.eq a:first-child .ph{min-height:360px}
+.eq img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:25% 50%;transition:transform .4s}
+.eq a:first-child img{aspect-ratio:auto;height:100%;min-height:360px;position:relative}
+.eq .ph{overflow:hidden;background:var(--cemento)}
+.eq a:hover img{transform:scale(1.03)}
+.eq h3{color:var(--azul)}
+.eq p{color:var(--gris);font-size:16px}
+@media (max-width:760px){.eq{grid-template-columns:1fr}.eq a:first-child{grid-row:auto}.eq a:first-child img{min-height:0;aspect-ratio:3/2}}
+</style>
+<section class="sec-pad" aria-labelledby="t-eq">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-eq">También equipos para la obra</h2>
+      <p class="lead">Plataformas elevadoras, minicargador con implementos, compactación, corte, escaleras de fibra y energía. Lo pides en la misma cotización que tu andamio.</p>
+    </div>
+    <div class="eq">
+      <a href="equipos.html#plataformas"><div class="ph"><img src="assets/img/articulada.webp" width="1394" height="864" loading="lazy" alt="Plataforma elevadora articulada eléctrica estacionada junto a una fachada metálica"></div><h3>Plataformas elevadoras</h3><p>Articuladas eléctricas, como la Genie Z-34/22N de 12,52 m de altura de trabajo, y plataformas de tijera.</p></a>
+      <a href="equipos.html#minicargador"><div class="ph"><img src="assets/img/minicargador.webp" width="1394" height="864" loading="lazy" alt="Minicargador descargando tierra con su cuchara en un terreno"></div><h3>Minicargador</h3><p>Bobcat S530 con cuchara, horquillas, martillo y otros implementos.</p></a>
+      <a href="equipos.html#compactacion"><div class="ph"><img src="assets/img/plancha.webp" width="1394" height="864" loading="lazy" alt="Plancha compactadora sobre suelo de arena en obra"></div><h3>Compactación</h3><p>Rodillos, planchas compactadoras y apisonadoras.</p></a>
+    </div>
+    <p style="margin-top:28px"><a class="btn sec" href="equipos.html">Ver catálogo de equipos</a></p>
+  </div>
+</section>
+
+<style>
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--azul)}
+.docs article{padding:24px 24px 8px 0;display:grid;gap:12px;align-content:start}
+.docs article+article{padding-left:24px;border-left:1px solid var(--linea)}
+.docs h3{color:var(--azul)}
+.docs ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--gris)}
+.qr{display:flex;gap:16px;align-items:center;margin-top:36px;padding:20px;background:#fff;border:1px solid var(--linea)}
+.qr svg{width:72px;height:72px;flex:none}
+@media (max-width:860px){.docs{grid-template-columns:1fr}.docs article+article{padding-left:0;border-left:0;border-top:1px solid var(--linea)}}
+</style>
+<section class="campo-cemento sec-pad" id="documentos" aria-labelledby="t-docs">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-docs">Los documentos que te pide el supervisor de seguridad</h2>
+      <p class="lead">Emitimos constancias con número, vigencia y código QR para verificarlas. Son constancias de Starenta, no certificaciones de terceros.</p>
+    </div>
+    <div class="docs">
+      <article><h3>Operatividad del andamio</h3><ul><li>Revisión documentaria, inspección visual y supervisión de armado</li><li>Detalle de cada configuración y su despiece</li><li>Vigencia de un año desde la emisión</li></ul></article>
+      <article><h3>Operatividad del equipo</h3><ul><li>Por número de serie del equipo</li><li>Sistemas revisados en el mantenimiento preventivo</li><li>Recomendaciones de uso según el equipo</li></ul></article>
+      <article><h3>Operador capacitado</h3><ul><li>Capacitación teórico-práctica en montaje y desmontaje</li><li>Constancia grupal y una individual por persona</li><li>Vigencia de doce meses</li></ul></article>
+    </div>
+    <div class="qr">
+      <svg viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges"><path fill="#243C5A" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#243C5A" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM9 1h1v2H9zM11 3h2v1h-2zM8 5h2v2H8zM10 8h3v1h-3zM8 10h1v3H8zM14 9h2v2h-2zM17 8h3v1h-3zM11 11h2v2h-2zM14 13h1v3h-1zM16 14h4v1h-4zM9 15h3v1H9zM11 17h1v3h-1zM13 18h3v2h-3zM18 17h2v3h-2zM0 9h2v1H0zM3 11h3v1H3z"/></svg>
+      <p><b style="color:var(--azul)">Verificación por QR.</b> Quien escanea la constancia ve si está vigente, vencida, anulada o reemplazada por una corrección.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.base{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.datos{display:grid;gap:0;margin:28px 0 0;border-top:2px solid var(--azul)}
+.datos div{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.datos dt{color:var(--gris);font-stretch:87%}
+.datos dd{margin:0;font-weight:600}
+#mapa{width:100%;height:auto;background:var(--cemento)}
+#mapa .ruta{stroke:#8EA0B6;stroke-width:2;stroke-dasharray:6 6}
+#mapa .d circle{fill:#fff;stroke:var(--azul);stroke-width:3}
+#mapa .d text{font:700 19px "Archivo";font-stretch:87%;fill:var(--azul)}
+#mapa .base-st circle{fill:var(--guinda)}
+#mapa .base-st text{font:800 24px "Archivo";font-stretch:72%;fill:var(--guinda)}
+#mapa .nota{font:500 15px "Archivo";fill:var(--gris)}
+@media (max-width:860px){.base{grid-template-columns:1fr}}
+</style>
+<section class="sec-pad" id="empresa" aria-labelledby="t-emp">
+  <div class="wrap base">
+    <div>
+      <h2 id="t-emp">Desde Los Olivos, cerca de tu obra</h2>
+      <p class="lead" style="margin-top:20px">Starenta atiende obras de construcción de Lima Norte desde su oficina en Los Olivos. Estar cerca significa coordinar entregas, montajes y retornos sin cruzar la ciudad.</p>
+      <dl class="datos">
+        <div><dt>Razón social</dt><dd>Starenta Servicios Generales E.I.R.L.</dd></div>
+        <div><dt>RUC</dt><dd class="num">20609332086</dd></div>
+        <div><dt>Oficina</dt><dd>Av. Río Marañón 738, Urb. Villa Sol, Los Olivos</dd></div>
+        <div><dt>Horario</dt><dd>Lunes a sábado, de 8:00 a 18:00</dd></div>
+      </dl>
+    </div>
+    <figure style="margin:0">
+      <svg id="mapa" viewBox="0 0 640 560" role="img" aria-label="Esquema de Lima Norte con Los Olivos al centro y los distritos de Ancón, Santa Rosa, Puente Piedra, Carabayllo, Comas, Independencia y San Martín de Porres alrededor"></svg>
+      <figcaption class="nota-proto" style="margin-top:8px">Esquema de los distritos de Lima Norte, sin escala.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.cierre{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.cierre .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cierre .tels{display:grid;gap:4px;font-weight:800;font-stretch:var(--cond);font-size:clamp(30px,3.4vw,44px);line-height:1.1}
+.cierre .tels a{text-decoration:none}
+@media (max-width:860px){.cierre{grid-template-columns:1fr}}
+</style>
+<section class="campo-azul sec-pad" id="contacto" aria-labelledby="t-cont">
+  <div class="wrap cierre">
+    <div>
+      <h2 id="t-cont">¿Tienes una obra en Lima Norte?</h2>
+      <p class="lead" style="margin-top:18px">Mándanos la altura, el largo y el distrito. Si tienes plano o fotos, mejor. Te respondemos con la propuesta de modulación y la cotización.</p>
+      <div class="acciones"><a class="btn claro" href="cotizar.html">Pedir cotización</a><a class="btn" href="{{WA}}" rel="noopener">{{ICON_WA}}Escribir por WhatsApp</a></div>
+    </div>
+    <div>
+      <p class="cota izq" style="margin-bottom:12px">Llámanos</p>
+      <div class="tels num"><a href="tel:+51991991047">991 991 047</a><a href="tel:+51963982529">963 982 529</a></div>
+      <p style="margin-top:12px;color:#B9C4D2"><a href="mailto:lchumbiauca@starenta.pe">lchumbiauca@starenta.pe</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+{{FOOTER}}
+<script>
+{
+  const svg = document.getElementById('mapa');
+  const W = 640, H = 560, base = { n: 'Los Olivos', x: .47, y: .6 };
+  const d = [
+    { n: 'Ancón', x: .34, y: .07 }, { n: 'Santa Rosa', x: .18, y: .2 }, { n: 'Puente Piedra', x: .3, y: .36 },
+    { n: 'Carabayllo', x: .76, y: .26 }, { n: 'Comas', x: .7, y: .5 }, { n: 'Independencia', x: .74, y: .74 },
+    { n: 'San Martín de Porres', x: .34, y: .86 }
+  ];
+  const X = v => (v * W).toFixed(0), Y = v => (v * H).toFixed(0);
+  svg.innerHTML = d.map(p => `<line class="ruta" x1="${X(base.x)}" y1="${Y(base.y)}" x2="${X(p.x)}" y2="${Y(p.y)}"/>`).join('') +
+    d.map(p => `<g class="d"><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="9"/><text x="${+X(p.x) + (p.x > .6 ? -16 : 16)}" y="${+Y(p.y) + 6}" text-anchor="${p.x > .6 ? 'end' : 'start'}">${p.n}</text></g>`).join('') +
+    `<g class="base-st"><circle cx="${X(base.x)}" cy="${Y(base.y)}" r="16"/><text x="${+X(base.x) - 26}" y="${+Y(base.y) + 8}" text-anchor="end">Los Olivos</text></g>` +
+    `<text class="nota" x="${W - 20}" y="34" text-anchor="end">N ↑</text>`;
+}
+</script>
+</body>
+</html>

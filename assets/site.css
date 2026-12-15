@@ -1,0 +1,122 @@
+/* STARENTA · sistema visual del prototipo
+   Concepto: la página se arma como una modulación de andamio. Cotas de plano, campos planos de color de marca,
+   tipografía condensada que recuerda al logotipo. Lo memorable es el configurador que dibuja el andamio. */
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  color-scheme:light;
+  --azul:#243C5A;      /* azul del logotipo */
+  --azul-900:#14233A;  /* campos profundos */
+  --guinda:#7C1828;    /* guinda del logotipo: acciones */
+  --guinda-700:#62111F;
+  --acero:#C3CAD2;     /* acero galvanizado */
+  --cemento:#ECEEF1;   /* fondo de secciones técnicas */
+  --tinta:#121B27;
+  --gris:#536173;
+  --linea:#D3D9E0;
+  --papel:#fff;
+  --wrap:1240px;
+  --gut:clamp(16px,4vw,40px);
+  --cond:72%;          /* ancho condensado para titulares */
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-stretch:var(--cond);font-weight:800;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.2vw,76px)}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:clamp(22px,2.2vw,28px)}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--gris);max-width:58ch}
+.num{font-variant-numeric:tabular-nums;font-stretch:87%}
+:focus-visible{outline:3px solid var(--guinda);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--azul);color:#fff;padding:10px 14px;z-index:99}
+.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Botones: rectos como chapa, sin flecha decorativa */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:2px solid var(--guinda);background:var(--guinda);color:#fff;font:700 16px/1 "Archivo",sans-serif;font-stretch:87%;text-decoration:none;border-radius:2px;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--guinda-700);border-color:var(--guinda-700)}
+.btn.sec{background:transparent;color:var(--azul);border-color:var(--azul)}
+.btn.sec:hover{background:var(--azul);color:#fff}
+.btn.claro{background:#fff;color:var(--azul);border-color:#fff}
+.btn.claro:hover{background:var(--cemento);border-color:var(--cemento)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Cabecera */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:76px}
+.marca{display:block;flex:none}
+.marca img{width:132px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:10px 12px;text-decoration:none;font-weight:600;font-stretch:87%;color:var(--azul);border-bottom:3px solid transparent}
+.nav a:hover,.nav a[aria-current=page]{border-bottom-color:var(--guinda)}
+.top .tel{font-weight:700;font-stretch:87%;color:var(--azul);text-decoration:none;white-space:nowrap}
+.menu{display:none;margin-left:auto;width:48px;height:48px;border:1px solid var(--linea);background:#fff;border-radius:2px;cursor:pointer}
+.menu span{display:block;width:22px;height:2px;background:var(--azul);margin:5px auto;transition:transform .2s,opacity .2s}
+@media (max-width:1000px){.top .tel{display:none}}
+@media (max-width:860px){
+  .menu{display:block}
+  .top .cta{display:none}
+  .nav{position:fixed;inset:76px 0 auto 0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--linea);padding:8px var(--gut) 20px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.2s}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--linea);font-size:19px}
+  .top.abierto .nav{transform:none;opacity:1;visibility:visible}
+  .top.abierto .menu span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .top.abierto .menu span:nth-child(2){opacity:0}
+  .top.abierto .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+
+/* Cotas de plano: el recurso gráfico propio */
+.cota{display:flex;align-items:center;gap:10px;color:var(--gris);font-size:14px;font-stretch:87%;font-variant-numeric:tabular-nums}
+.cota::before,.cota::after{content:"";height:1px;flex:1;background:currentColor;opacity:.6}
+.cota.izq::before{flex:0 0 18px}
+
+/* Secciones */
+.sec-pad{padding-block:clamp(64px,9vw,120px)}
+.cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.cab .lead{justify-self:start}
+@media (max-width:860px){.cab{grid-template-columns:1fr}}
+.campo-azul{background:var(--azul-900);color:#fff}
+.campo-azul .lead,.campo-azul .cota{color:#B9C4D2}
+.campo-cemento{background:var(--cemento)}
+
+/* Tablas regladas */
+.tabla{width:100%;border-collapse:collapse;font-size:16px}
+.tabla th{text-align:left;font-weight:700;font-stretch:87%;color:var(--gris);font-size:14px;padding:12px 16px 12px 0;border-bottom:2px solid var(--azul)}
+.tabla td{padding:18px 16px 18px 0;border-bottom:1px solid var(--linea);vertical-align:top}
+.tabla td:first-child{font-weight:800;font-stretch:var(--cond);font-size:22px;color:var(--azul);line-height:1.1;width:24%}
+@media (max-width:700px){.tabla thead{display:none}.tabla tr{display:block;padding:16px 0;border-bottom:1px solid var(--linea)}.tabla td{display:block;border:0;padding:4px 0;width:auto!important}.tabla td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--gris);font-weight:600}}
+
+/* Formularios */
+label,.lbl{font-weight:600;font-stretch:87%;font-size:15px;color:var(--azul)}
+input,select,textarea{width:100%;font:400 16px/1.4 "Archivo",sans-serif;color:var(--tinta);background:#fff;border:1px solid #AEB8C4;border-radius:2px;padding:12px 14px;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(124,24,40,.25);border-color:var(--guinda)}
+input[type=range]{padding:0;border:0;min-height:44px;accent-color:var(--guinda);background:transparent}
+.campo{display:grid;gap:6px}
+.ayuda{font-size:14px;color:var(--gris)}
+.error{font-size:14px;color:var(--guinda);font-weight:600}
+[aria-invalid=true]{border-color:var(--guinda);background:#FBF3F4}
+
+/* WhatsApp flotante */
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;background:#1F7A4D;color:#fff;text-decoration:none;font-weight:700;font-stretch:87%;padding:12px 18px 12px 14px;border-radius:30px;box-shadow:0 6px 18px rgba(20,35,58,.25)}
+.wa svg{width:24px;height:24px}
+.wa:hover{background:#17643E}
+@media (max-width:600px){.wa span{display:none}.wa{padding:14px;border-radius:50%}}
+
+/* Pie */
+.pie{background:var(--azul-900);color:#C9D2DE;padding:64px 0 32px;font-size:15px}
+.pie .grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
+.pie .logo-pie{background:#fff;padding:14px 16px;display:inline-block;border-radius:2px}
+.pie .logo-pie img{width:150px}
+.pie .h-pie{color:#fff;font-stretch:87%;font-size:16px;margin:0 0 12px;letter-spacing:0}
+.pie a{color:#fff}
+.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pie .legal{border-top:1px solid rgba(255,255,255,.15);margin-top:48px;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:#9AA8BA}
+@media (max-width:860px){.pie .grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.pie .grid{grid-template-columns:1fr}}
+.nota-proto{font-size:13px;color:var(--gris)}

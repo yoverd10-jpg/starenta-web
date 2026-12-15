@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipos para construcción en alquiler · Starenta</title>
+<meta name="claude:search" content="Catálogo de equipos de Starenta para construcción en Lima Norte: plataformas elevadoras, minicargador, compactación, corte, escaleras y energía, con filtro por categoría y botón para cotizar cada equipo.">
+<meta name="description" content="Alquiler de plataformas elevadoras, minicargador Bobcat, equipos de compactación, cortadora, escaleras de fibra y torres de iluminación en Lima Norte.">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.intro{padding-block:clamp(40px,6vw,80px) 24px;border-bottom:1px solid var(--linea)}
+.intro h1{color:var(--azul);max-width:16ch;margin-top:14px}
+.intro .lead{margin-top:18px}
+.miga{font-size:14px;color:var(--gris)}
+.barra{position:sticky;top:77px;z-index:5;background:#fff;border-bottom:1px solid var(--linea)}
+.barra .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-block:12px}
+#filtros{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+#filtros button{flex:none;min-height:44px;padding:8px 16px;border:1px solid #AEB8C4;background:#fff;color:var(--azul);font:600 15px "Archivo";font-stretch:87%;border-radius:2px;cursor:pointer}
+#filtros button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+#conteo{flex:none;color:var(--gris);font-size:14px}
+#equipos-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:48px 32px;padding-block:40px 96px}
+#equipos-lista article{display:grid;grid-template-rows:auto auto auto 1fr auto auto;gap:8px;scroll-margin-top:150px}
+#equipos-lista .ph{overflow:hidden;background:var(--cemento);margin-bottom:8px}
+#equipos-lista img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.sin-foto-eq{aspect-ratio:4/3;display:grid;place-items:center;color:var(--gris);font-stretch:87%;border:1px dashed #AEB8C4;background:repeating-linear-gradient(90deg,transparent 0 47px,rgba(36,60,90,.06) 47px 48px),repeating-linear-gradient(0deg,transparent 0 47px,rgba(36,60,90,.06) 47px 48px)}
+.cat{font-size:14px;color:var(--guinda);font-weight:700;font-stretch:87%}
+#equipos-lista h3{color:var(--azul)}
+.desc{color:var(--gris)}
+#equipos-lista dl{margin:8px 0 12px;border-top:2px solid var(--azul)}
+#equipos-lista dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--linea);font-size:15px}
+#equipos-lista dt{color:var(--gris)}
+#equipos-lista dd{margin:0;font-weight:700;text-align:right}
+#equipos-lista .btn{justify-self:start}
+</style>
+</head>
+<body>
+{{HEADER:equipos}}
+<main id="contenido">
+<section class="intro"><div class="wrap">
+  <p class="miga"><a href="index.html">Inicio</a> / Equipos</p>
+  <h1>Equipos para la obra, junto con tu andamio</h1>
+  <p class="lead">Mostramos solo los datos técnicos que tenemos confirmados. Para el resto de equipos te enviamos la ficha técnica al cotizar.</p>
+</div></section>
+<div class="barra"><div class="wrap">
+  <div id="filtros" role="group" aria-label="Filtrar por categoría">{{FILTROS}}</div>
+  <span id="conteo" aria-live="polite">{{N}} equipos</span>
+</div></div>
+<div class="wrap"><div id="equipos-lista">{{EQUIPOS}}</div></div>
+</main>
+{{FOOTER}}
+</body>
+</html>
